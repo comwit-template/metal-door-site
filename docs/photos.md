@@ -17,7 +17,7 @@
 - 배경 없는 부속은 자홍색 배경으로 만든 뒤 `node scripts/cutout.mjs <그림.png> <왼쪽부터 이름,이름> [긴 변]`을 실행하면 배경을 빼고 하나씩 나눕니다.
 - 손잡이는 정면에서 본 모습이고 레버가 왼쪽을 향해야 합니다. 경첩이 왼쪽인 문에 달린 모습이고, 오른쪽이면 화면이 뒤집어 그립니다.
 - 손잡이를 더하려면 그림을 만들고 `src/lib/sample-site/content.ts`의 `door.handles`에 실제 크기(mm)를 적습니다. 연결한 뒤에는 관리자의 문 선택지에서 넣습니다.
-- 철판, 유리, 벽, 문 안쪽은 `node scripts/surface.mjs <원본 폴더>`로 만듭니다. 벽 사진은 아래 18%가 바닥이어야 첫 화면의 문이 바닥선에 섭니다.
+- 철판, 유리, 벽, 문 안쪽은 `node scripts/surface.mjs <원본 폴더>`로 만듭니다. 벽 사진은 넓은 것과 세로로 만든 것(`tall/wall-m.png`) 모두 아래 18%가 바닥이어야 첫 화면의 문이 바닥선에 섭니다.
 
 ## 문의 부속 (`parts`)
 
@@ -148,3 +148,13 @@
 **맨 아래 연락처**
 
 > Wide landscape 16:9 photograph. Architecture magazine photography, medium format, natural light only, restrained palette of deep petrol green, warm grey, pale stone and brushed steel, rich soft shadows, one low warm light source, fine real material texture, very quiet composition with generous empty space, expensive and understated. No readable text, letters, numbers, logos or watermarks. A completely dark empty room; in the right third one tall door stands slightly open and a single narrow blade of warm light comes through the gap, runs diagonally over the dark stone floor toward the lower left and climbs softly up the wall. Two thirds of the frame stay almost black and empty. No people.
+
+## 휴대폰용 세로 사진 (`tall`)
+
+**첫 화면의 벽 (넓은 벽 사진을 참고로)**
+
+> Edit of reference image 1 (the empty dark petrol wall and stone floor) recomposed as a tall PORTRAIT 9:16 photograph for a phone screen: the SAME wall material, colour, trowel texture, light falloff and the same dark honed stone floor, perfectly frontal and symmetrical. The straight horizontal line where wall meets floor is exactly at 82 percent of the image height; the floor fills the bottom 18 percent. The upper middle is very slightly lighter, edges fall off to near black. No door, no opening, no baseboard, no objects, no people, no text.
+
+**맨 아래 연락처 (넓은 사진을 참고로)**
+
+> Edit of reference image 2 (the dark room with one door slightly open) recomposed as a PORTRAIT 4:5 photograph for a phone screen: the SAME room, the same deep petrol door with the same brushed lever, the same single narrow blade of warm light and colours. The whole door stands fully visible in the right half of the frame, its top at about 14 percent and its bottom at about 60 percent of the image height; the blade of light runs diagonally over the dark stone floor toward the lower left. The lower third and the left side stay calm and dark so small text can sit there. No people, no text.

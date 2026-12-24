@@ -66,8 +66,13 @@ export const siteContentSchema = z.object({
       .array(z.object({ name: line(30), number: line(40), image: photoSchema.nullable() }))
       .max(12, '12개까지 넣을 수 있어요.'),
   }),
-  /** 맨 아래 연락처 띠. */
-  contact: z.object({ title: line(20), body: line(60), image: photoSchema }),
+  /** 맨 아래 연락처. 휴대폰에서는 세로 사진을 쓴다. */
+  contact: z.object({
+    title: line(20),
+    body: line(60),
+    image: photoSchema,
+    imageTall: photoSchema,
+  }),
 })
 export type SiteContent = z.infer<typeof siteContentSchema>
 

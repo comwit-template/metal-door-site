@@ -11,6 +11,7 @@ export function samplePhotos(): Record<string, string> {
   const images = [
     content.hero.room,
     content.contact.image,
+    content.contact.imageTall,
     ...content.door.handles.map((handle) => handle.image),
     ...content.services.map((service) => service.image),
     ...works.flatMap((work) => work.photos.map((photo) => photo.image)),
@@ -48,7 +49,10 @@ export async function seedSite(photos: Record<string, ImageAsset>) {
       hero: { ...content.hero, room: photos[content.hero.room.url] },
       door: { ...content.door, handles: content.door.handles.map(uploaded) },
       services: content.services.map(uploaded),
-      contact: uploaded(content.contact),
+      contact: {
+        ...uploaded(content.contact),
+        imageTall: photos[content.contact.imageTall.url],
+      },
     } satisfies SiteContent)
   return { added, siteKept }
 }

@@ -146,14 +146,14 @@ export function SiteForm({ content }: { content: SiteContent }) {
 
       <AdminSection title="맨 아래 연락처">
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="번호 위" required>
+          <TextField label="제목 옆 이름" required>
             <Input
               value={contact.title}
               maxLength={20}
               onChange={(event) => patch('contact', { title: event.target.value })}
             />
           </TextField>
-          <TextField label="번호 아래" required>
+          <TextField label="안내 한 줄" required>
             <Input
               value={contact.body}
               maxLength={60}
@@ -161,10 +161,16 @@ export function SiteForm({ content }: { content: SiteContent }) {
             />
           </TextField>
           <PhotoField
-            label="연락처 뒤의 사진"
+            label="연락처 사진, 넓은 화면"
             image={contact.image}
             className="[&>button]:aspect-video"
             onChange={(image) => patch('contact', { image })}
+          />
+          <PhotoField
+            label="연락처 사진, 휴대폰"
+            image={contact.imageTall}
+            className="w-32 [&>button]:aspect-[4/5]"
+            onChange={(imageTall) => patch('contact', { imageTall })}
           />
         </div>
       </AdminSection>

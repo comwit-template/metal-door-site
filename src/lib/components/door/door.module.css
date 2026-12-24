@@ -186,14 +186,14 @@
 .hinge {
   position: absolute;
   top: calc(var(--y) * var(--mm));
-  left: calc(-13 * var(--mm));
-  width: calc(20 * var(--mm));
+  left: calc(-10 * var(--mm));
+  width: calc(15 * var(--mm));
   max-width: none;
-  height: calc(118 * var(--mm));
+  height: auto;
   filter: drop-shadow(0 0 calc(5 * var(--mm)) #00000080);
 }
 .hinge[data-hinge='right'] {
-  right: calc(-13 * var(--mm));
+  right: calc(-10 * var(--mm));
   left: auto;
 }
 

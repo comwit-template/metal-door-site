@@ -1,9 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowUpIcon } from '@comwit/ui/icons'
 import { sampleSite } from '@/lib/site-mode'
-import { Brand, useContent } from '@/services/app/_components'
+import { siteCopy } from '@/lib/site'
+import { Brand, SectionTitle, slitButton, useContent } from '@/services/app/_components'
 import styles from '@/services/app/_components/site.module.css'
 
 export function Footer() {
@@ -11,28 +13,29 @@ export function Footer() {
   const { company, contact } = useContent()
   return (
     <footer>
-      {/* 견적 문의 화면에는 전화번호가 이미 크게 있다. */}
+      {/* 견적 문의 화면에는 연락처가 이미 있다. */}
       {pathname === '/contact' ? null : (
-        <div className={styles.call}>
-          <img
-            src={contact.image.url}
-            alt=""
-            width={contact.image.width}
-            height={contact.image.height}
-            loading="lazy"
-          />
-          <h2>{contact.title}</h2>
-          <a href={`tel:${company.phone}`}>{company.phone}</a>
+        <section className={styles.call}>
+          <picture>
+            <source media="(max-width: 800px)" srcSet={contact.imageTall.url} />
+            <img
+              src={contact.image.url}
+              alt=""
+              width={contact.image.width}
+              height={contact.image.height}
+              loading="lazy"
+            />
+          </picture>
+          <SectionTitle en={siteCopy.titles.contact} ko={contact.title} />
+          <p>{contact.body}</p>
           <p>
-            {contact.body}
-            {company.hours ? (
-              <>
-                <br />
-                {company.hours}
-              </>
-            ) : null}
+            <a href={`tel:${company.phone}`}>{company.phone}</a>
+            {company.hours ? <span>{company.hours}</span> : null}
           </p>
-        </div>
+          <Link href="/contact" className={slitButton({ tone: 'line' })}>
+            {siteCopy.nav.contact}
+          </Link>
+        </section>
       )}
       <div className={styles.footer}>
         <div>

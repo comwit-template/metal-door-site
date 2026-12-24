@@ -31,7 +31,7 @@ Run only the missing steps. Never print environment values.
 
 1. **Check what was given.** Read the message, any attached files and
    `src/lib/sample-site/content.ts`. Note what is filled in, what is blank and what still
-   says HALFLIGHT or a placeholder. If the site is already live, change it in the admin
+   says INWARD or a placeholder. If the site is already live, change it in the admin
    instead of the sample files and skip to what is missing.
 2. **Ask for the blanks once.** One message with everything you still need: the blank
    lines, 대표 and 사업자등록번호 for the footer, approval documents or test reports they hold
@@ -41,7 +41,7 @@ Run only the missing steps. Never print environment values.
    open, keep the sample there and list it at the end. Keep working on what is already known.
 3. **Fit the site to the business.** Change every place in the table below, then open the
    home, `/services`, one work and `/contact` at 1440px and 390px.
-   `grep -rnE "HALFLIGHT|'HALF'|'LIGHT'" src docs/brand` must find nothing.
+   `grep -rnE "INWARD|'IN'|'WARD'" src docs/brand` must find nothing.
 4. **Say what will happen.** A database and a public photo storage will be created, the
    homepage copied in, and the site switched to receive real inquiries at the end. The setup
    message or a request to connect is the approval for the remaining steps, migration

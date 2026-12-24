@@ -14,6 +14,7 @@ const save = async (name, image, quality) => {
 await save('steel', sharp(`${source}/steel.png`).resize(640).grayscale().linear(1.7, 128 - 1.7 * 140), 80)
 await save('glass', sharp(`${source}/glass.png`).resize(420).modulate({ saturation: 0.62, brightness: 1.12 }), 74)
 await save('wall', sharp(`${source}/wall.png`), 92)
-await save('wall-m', sharp(`${source}/wall.png`).resize({ height: 900 }).extract({ left: 400, top: 0, width: 800, height: 900 }), 90)
+// 휴대폰에서는 같은 벽을 세로로 다시 만든 사진을 쓴다.
+await save('wall-m', sharp(`${source}/../tall/wall-m.png`).resize(1080), 90)
 await save('room', sharp(`${source}/room.png`), 80)
 await save('room-s', sharp(`${source}/room.png`).resize(480), 74)

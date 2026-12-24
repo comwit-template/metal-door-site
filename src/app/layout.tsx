@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import localFont from "next/font/local";
 // 영어 제목 글꼴. 한글은 Pretendard 로 나온다.
-import "@fontsource/marcellus/400.css";
+import "@fontsource/italiana/400.css";
 import "./globals.css";
 // Let Client Component SSR .suspend() queryFn execute Server Functions in the same request scope.
 import "@/lib/server-action/ssr-bridge";

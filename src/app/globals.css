@@ -31,10 +31,10 @@
   --color-paper: var(--paper);
   --color-mist: var(--mist);
   --color-light: var(--light);
-  --font-head: 'Marcellus', var(--font-pretendard), sans-serif;
+  --font-head: 'Italiana', var(--font-pretendard), sans-serif;
 }
 
-/* 영어 제목은 Marcellus, 한글은 Pretendard. 굵기로 강조하지 않고 크기와 여백으로 나눈다. */
+/* 영어 제목은 Italiana, 한글은 Pretendard. 굵기로 강조하지 않고 크기와 여백으로 나눈다. */
 @utility type-hero {
   font-family: var(--font-head);
   font-size: clamp(52px, 7.4vw, 128px);

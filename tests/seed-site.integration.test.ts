@@ -25,6 +25,7 @@ const sizes = Object.fromEntries(
   [
     sampleData.content.hero.room,
     sampleData.content.contact.image,
+    sampleData.content.contact.imageTall,
     ...sampleData.content.door.handles.map((handle) => handle.image),
     ...sampleData.content.services.map((service) => service.image),
     ...sampleData.works.flatMap((item) => item.photos.map((photo) => photo.image)),

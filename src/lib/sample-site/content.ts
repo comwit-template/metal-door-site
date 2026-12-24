@@ -51,7 +51,7 @@ const door = (change: Partial<DoorSpec> = {}): DoorSpec => ({
 
 export const content: SiteContent = {
   company: {
-    name: 'HALFLIGHT',
+    name: 'INWARD',
     phone: '010-0000-0000',
     email: 'hello@example.com',
     owner: '홍길동',
@@ -61,7 +61,7 @@ export const content: SiteContent = {
     hours: '평일 09:00 – 18:00',
   },
   hero: {
-    headline: ['HALF', 'LIGHT'],
+    headline: ['IN', 'WARD'],
     intro: '방화문과 현관문, 난간과 계단을 짓습니다.',
     door: door({ swing: 'push', handle: 'pull', size: { width: 1150, height: 2600 } }),
     room: { url: '/site/door/room.webp', width: 1086, height: 1448, thumb: '/site/door/room-s.webp' },
@@ -146,6 +146,7 @@ export const content: SiteContent = {
     title: '전화 상담',
     body: '문이나 난간 사진을 문자로 보내 주시면 빠르게 답해 드려요.',
     image: { url: '/site/slit.webp', width: 1672, height: 941, thumb: '/site/slit-s.webp' },
+    imageTall: { url: '/site/slit-m.webp', width: 1120, height: 1400, thumb: '/site/slit-m-s.webp' },
   },
 }
 

@@ -13,13 +13,15 @@ const places = readdirSync(source, { withFileTypes: true }).filter(
 )
 for (const { name: place } of places)
   for (const file of readdirSync(join(source, place)).filter((file) => /\.(png|jpe?g|webp)$/.test(file))) {
+    // 휴대폰용 벽은 surface.mjs 가 만들고, ref 는 사진을 만들 때 쓴 참고 그림이다.
+    if (/^(wall-m|ref\d)/.test(file)) continue
     // 화보(editorial)는 파일 이름을 그대로 쓴다: editorial/work-fire.png → work-fire
     const { name } = parse(file)
-    const out = `public/site/${place === 'editorial' ? name : `${place}-${name}`}`
+    const out = `public/site/${['editorial', 'tall'].includes(place) ? name : `${place}-${name}`}`
     // 만드는 것은 세로로, 연락처의 어두운 방은 원래 비율로 둔다.
-    const [width, height] = place !== 'editorial' ? [1448, 1086] : name === 'slit' ? [1672, 941] : [1120, 1400]
+    const [width, height] = !['editorial', 'tall'].includes(place) ? [1448, 1086] : name === 'slit' ? [1672, 941] : [1120, 1400]
     const photo = sharp(join(source, place, file)).rotate().resize(width, height, { fit: 'cover' })
-    await photo.clone().webp({ quality: name === 'slit' ? 92 : 78 }).toFile(`${out}.webp`)
+    await photo.clone().webp({ quality: name.startsWith('slit') ? 92 : 78 }).toFile(`${out}.webp`)
     await photo.clone().resize(720).webp({ quality: 74 }).toFile(`${out}-s.webp`)
     console.log(out)
   }
