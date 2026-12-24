@@ -1,111 +1,72 @@
-# Comwit Cloud Next.js Template
+# 여닫이금속 홈페이지 템플릿
 
-A new-project template for Comwit Cloud. Next.js builds a `dist/brrrd` package through `@brrrd/adapter`; databases and storage use Comwit Cloud's libSQL/S3 data plane.
+방화문·금속 업체의 홈페이지입니다. 첫 화면에서 철문이 열리며 빛이 들어오고, 손님은 문의 색과 손잡이, 크기를 눌러서 골라 본 뒤 그 문 그대로 견적을 문의합니다.
 
-## Runtime
+> **지금 상태**: 문의, 작업 기록, 업체 정보를 담을 테이블과 관리자는 준비돼 있고, **데이터베이스와 사진 저장소는 아직 연결하지 않았습니다.** 화면의 업체 정보와 작업 기록은 모두 견본이고 사진은 AI로 만들었습니다. 견적 문의는 보낸 사람의 브라우저에만 남고 접수되지 않습니다.
+
+## 받은 뒤 이렇게 말해 주세요
+
+문의를 실제로 받을 준비가 되면 아래 글을 그대로 복사해 AI 채팅에 보내세요. "DB랑 스토리지 연동해줘"처럼 짧게 말해도 됩니다.
+
+```text
+지금은 견본으로 열려 있는 방화문·금속 업체 홈페이지야. 데이터베이스와 사진 저장소를
+연결하고, 견본 작업 기록과 문 선택지, 업체 정보, 첫 화면 문구와 사진을 관리자로 그대로
+옮겨 줘. 관리자 계정과 우리 업체 정보는 나한테 물어보고, 다 되면 실제로 견적 문의를 받게
+바꿔서 배포해 줘.
+```
+
+그러면 AI가 데이터베이스와 저장소를 만들고, 견본을 옮긴 뒤 배포합니다. 화면은 그대로이고, 그때부터 글과 사진을 관리자에서 고칩니다. 그 사이에 묻는 것은 관리자 아이디와 비밀번호, 업체 정보뿐입니다.
+
+연결하기 전에도 바꿀 수 있습니다.
+
+```text
+업체 이름을 ○○○, 전화번호를 010-○○○○-○○○○으로 바꾸고, 첨부한 사진으로 작업 기록을 바꿔 줘.
+```
+
+## 들어 있는 것
+
+- 화면: 홈, 만드는 것, 작업 기록 목록과 상세, 견적 문의. 휴대폰에서는 전화와 문의 단추가 언제나 아래에 있습니다.
+- 문 골라 보기: 한 짝·두 짝, 여는 방향, 색 8가지, 손잡이 5가지, 유리창, 가로·세로 크기와 개수를 고르면 문 그림이 바로 바뀝니다. 문을 열어 볼 수도 있습니다. 가격은 보여 주지 않습니다.
+- 견적 문의: 필요한 일, 고른 문과 그림, 지역, 희망 날짜, 더 알려 줄 것, 사진 5장, 연락처와 개인정보 동의.
+- 관리자: 문의 목록과 상태(새 문의, 상담 중, 완료), 작업 기록 등록과 수정, 문 선택지(색, 손잡이, 유리창, 어림 크기), 업체 정보와 첫 화면. 문의를 열면 손님이 고른 문이 그림으로 나옵니다.
+- 새 문의가 와도 문자나 메일은 보내지 않습니다. 관리자의 문의에서 확인합니다.
+
+## 쓰기 전에 확인할 것
+
+- **방화 등급과 인정**: 이 템플릿은 어떤 등급이나 인정, 시험 성적도 받았다고 쓰지 않습니다. "인정 제품과 시험 성적서"는 빈 자리이고, 연결한 뒤 관리자의 업체 정보와 화면에 실제로 받은 서류를 넣으면 나옵니다. 하나도 넣지 않으면 그 자리가 보이지 않습니다.
+- **문 그림**: 고른 모습을 어림으로 보여 주는 그림입니다. 유리창이나 손잡이가 방화문에 쓸 수 있는 것인지는 제품에 따라 다르니, 다루지 않는 것은 문 선택지에서 끄세요.
+- **어림 크기**: 한 짝 1,000 × 2,100mm, 두 짝 1,800 × 2,100mm는 흔한 크기로 잡은 값입니다. 우리 기준에 맞게 고치세요.
+
+## 바꿀 곳
+
+| 바꿀 것 | 파일 |
+| --- | --- |
+| 업체 정보, 첫 화면, 문 선택지, 만드는 것, 작업 기록 | `src/lib/sample-site/content.ts` (연결한 뒤에는 관리자) |
+| 사진과 손잡이 그림 | `public/site/`, `public/site/door/` (만든 방법은 `docs/photos.md`) |
+| 문 그림의 모양과 치수 | `src/lib/site/door.ts`, `src/lib/components/door/` |
+| 메뉴 이름, 문의에서 묻는 것, 개인정보 동의 | `src/lib/site/copy.ts` |
+| 색과 큰 글씨 | `src/app/globals.css` |
+| 첫 화면의 배치와 움직임 | `src/services/app/page/home/` |
+| 탭 이름, 검색과 공유 소개 | `src/lib/seo/site-config.ts`, `public/og.png` |
+
+## 실행
 
 ```bash
 pnpm install
-pnpm run validate
-pnpm run build
+pnpm dev
 ```
 
-A successful build produces `dist/brrrd/manifest.json`. Local Wrangler/OpenNext configuration is not used. `@brrrd/adapter` 0.2 packages run on brrrd's workerd runtime (`workerd-node-v1`) with Next.js 16.4.6; the Edge runtime and `/_next/image` optimization are not available.
+| 명령 | 하는 일 |
+| --- | --- |
+| `pnpm validate` | 타입과 규칙 검사 |
+| `pnpm test` | 임시 DB로 견본 옮기기, 문의, 관리자 권한 검사 |
+| `pnpm agents:test` | AI 설정과 라우팅 검사 |
+| `pnpm storybook`, `pnpm build-storybook` | 화면별 미리보기 |
+| `pnpm build` | 배포용 빌드 (`dist/brrrd`) |
+| `pnpm seed:site` | 견본을 연결한 DB와 저장소로 옮기기. 다시 실행해도 고친 내용을 덮지 않습니다 |
+| `pnpm admin:path` | 우리만 아는 관리자 주소 정하기 |
+| `pnpm admin:create` | `.env`에 적은 이메일과 비밀번호로 관리자 만들기 |
 
-## App updates
+연결부터 전환까지의 순서는 `.agents/skills/open-site/SKILL.md`에 있습니다. 환경 변수 이름은 `.env.example`에 있고, 값은 저장소에 올리지 않습니다.
 
-Build with `pnpm build` so Next.js, `public/version.json`, and the service worker share one deployment ID. Each build gets a fresh ID by default. A deployment pipeline can set `NEXT_DEPLOYMENT_ID` or `DEPLOYMENT_VERSION` to an artifact-specific ID; distribute the same built artifact to every instance of that deployment.
-
-Updates apply silently when all open app tabs are safe. Edited inputs, focused editors, in-flight server calls and checkout/payment routes defer activation or refresh. Custom async work can use `holdAppUpdate()` from `src/lib/service-worker/update-safety` (release in `finally`), and custom editors can set `data-update-blocked="true"`. A submitted form is not assumed saved: reset it after a confirmed save or navigate away. Unknown legacy tabs defer activation until closed or reloaded once. Foreground/online events retry; offline or failed checks preserve the current page. Refresh checks the deployed version and runs at most once per target version in a tab, preventing stale-response loops. Hashed assets keep their existing cross-version caches.
-
-## Screen review with Storybook
-
-Run `pnpm storybook` and open http://localhost:6006. `pnpm build-storybook` creates a static preview in `storybook-static/`. The sidebar orders **Design system → User → Admin** using localized labels. Every story is a page with its real layout; select states beneath that page.
-
-**Mock only the API boundary**, retaining real state, pages, and layouts. Missing API mocks or included server implementations fail the Storybook build. Check Storybook types, lint, and mock boundaries separately with `pnpm validate:storybook`; unfinished mocks do not affect service `pnpm run validate` or `pnpm run build`. Use Storybook instead of `/design`. Follow [`.storybook/stories/.ai.md`](.storybook/stories/.ai.md).
-
-## Agent configuration: `.agents/`
-
-Root `AGENTS.md` is the single rule document; `CLAUDE.md` imports it through `@AGENTS.md`. Skills, scripts, rules, workflows, DB/storage fragments, and scaffolds live only in `.agents/`. Codex and Antigravity read `.agents/skills/` directly. Claude Code reads `.claude/skills/<name>/SKILL.md` stubs with identical frontmatter and a pointer to `.agents/skills/<name>/SKILL.md`. Maintain both directories when adding, changing, or deleting skills. No generation step or symlinks are involved. `pnpm agents:test` checks stub parity, the shared MCP runner, and environment merging.
-
-## Local environment contract
-
-Project handoff and DB/storage connections reuse a single Git-ignored `.env`. The Comwit MCP `setup_database` and `setup_storage` tools manage resource connections. `.mcp.json` (Claude Code) and `.codex/config.toml` (Codex) preregister the shared stdio runner `.agents/scripts/comwit-mcp.mjs`. Never register another MCP or issue a personal MCP PAT.
-
-The runner reads `COMWIT_PROJECT_ID` and optional `USER_ID` from `.env` on each request and passes them in the body context. Missing `USER_ID` attributes work to AI; the field grants no access. New local connections use the `cwt_` from `comwit login` as `COMWIT_CLOUD_TOKEN`. The server verifies Cloud identity, project permissions, and per-member switching settings.
-
-Web coding sessions receive a server-injected `cwp_`. Once Cloud validates it, this token has full MCP authority within its bound project, independent of Git scopes, and cannot access another project's DB, storage, or app. `USER_ID` may identify a member of that project for attribution or remain empty for AI. The server determines resource targets and execution identity, never the body user ID.
-
-MCP responses contain non-secret environment values and `nextSteps`, never tokens. Do not expose tokens in LLM arguments, stdout, or logs, or paste all of `.env` into chat. Do not call Resource CLI or Cloud management APIs directly.
-
-The shared `.agents/scripts/sync-resource-env.mjs` handles both initial project snapshots and DB/storage groups (`--resource project|database|storage`). Database/storage modes read MCP environment JSON from stdin, atomically merge only that group, and install `.agents/scaffolds/<resource>/` without overwriting existing files. Never copy DB/storage values into tracked source.
-
-For local runtime credentials, guide the user through browser approval in the `comwit login` device flow. After success, check `comwit projects list` and safely merge credentials with `comwit auth export-token --env-out .env`, without exposing the `cwt_`. New MCP connections use this Cloud login. Legacy project URLs and PATs remain server-compatible but are never registered or issued by this template.
-
-For a fresh clone, pass the exact project JSON on stdin before exporting the token:
-
-```bash
-node .agents/scripts/sync-resource-env.mjs --resource project --env .env
-```
-
-Local setup payloads include `COMWIT_EXECUTION_ENV=local`; hosted sessions receive `COMWIT_EXECUTION_ENV=sandbox`. Do not infer the environment from `.env` existence. Setup requires `COMWIT_PROJECT`; `COMWIT_APP` is optional so DB/storage setup can proceed before an app exists. Omitting the app from the snapshot removes its previous local ID; deployment still requires an app ID.
-
-Allowed keys include paired `COMWIT_DATABASE_ID`/`DATABASE_URL`, optional storage keys, `COMWIT_PROJECT_ID`/nullable `USER_ID`, and `NODE_ENV`/`PORT`. Secret and unknown keys are rejected. If `.env` is missing, verify ignored/untracked status and create it atomically with mode 0600. Existing files retain unrelated lines/comments, mode, and line endings. Never log values.
-
-- MCP context: `COMWIT_PROJECT_ID` (internal project ID), optional `USER_ID` (AI when omitted).
-- Cloud resource context: `COMWIT_PROJECT`, distinct from the MCP project ID.
-- Optional for setup and required for deployment: `COMWIT_APP`.
-- Runtime secret: `COMWIT_CLOUD_TOKEN` (`cwt_` user login / `cwp_` project authority; Cloud validates allowed operations).
-- Optional DB binding: `COMWIT_DATABASE_ID` and `DATABASE_URL`, always paired.
-- Optional storage binding: `COMWIT_STORAGE_ID`, `COMWIT_STORAGE_ENDPOINT`, `COMWIT_STORAGE_BUCKET`, `COMWIT_STORAGE_PUBLIC_BASE_URL`.
-- Deployment-only secret: `COMWIT_DEPLOY_TOKEN`, never stored in `.env`.
-- Legacy projects only: retain existing `COMWIT_API_TOKEN`/`COMWIT_PAT` and project-specific MCP URLs.
-
-Projects need not use DB/storage; unselected resource keys may be absent or empty. Private or provisioning storage may also have no `COMWIT_STORAGE_PUBLIC_BASE_URL`. Calling an actual feature triggers clear required-environment errors in the server-only DB/storage modules.
-
-Each handoff rereads Cloud details for server-stored app/DB/storage bindings. Binding IDs fix resource identity; fresh DB URLs and storage endpoints/buckets/public URLs update local `.env` automatically. Without a binding, zero candidates means unused, exactly one may bind automatically, and multiple candidates stop with an ambiguity error instead of an invented selection surface.
-
-Project payloads are authoritative binding snapshots. Missing DB/storage groups remove only their previous managed `.env` keys, preserving `COMWIT_CLOUD_TOKEN`, comments, and unrelated keys. This reconciles local setup state; it is not a resource-unbinding API.
-
-Call `setup_database` when persistence is needed and `setup_storage` when uploads are needed. Both are idempotent: an existing binding returns current values; one candidate binds; zero candidates creates by `name` (plus `public: true|false` for storage); multiple candidates return ambiguity. The server derives idempotency keys from name/public choices, so keep retry inputs unchanged. Run the returned `nextSteps` exactly to merge `.env` and install scaffolds:
-
-```bash
-node .agents/scripts/sync-resource-env.mjs --resource database <<'COMWIT_RESOURCE_ENV_JSON'
-{ "COMWIT_DATABASE_ID": "...", "DATABASE_URL": "https://..." }
-COMWIT_RESOURCE_ENV_JSON
-```
-
-After binding, the corresponding `setup_*` tool disappears. `list_cloud_resources` returns the same `env`/`nextSteps` for later inspection, `not_ready` polling (every five seconds, up to six attempts), and rebuilding `.env` on another computer. Only ready responses atomically update the selected resource group; errors or pending states preserve it.
-
-`clearSupported:false` means no user/skill removal feature. Separate server-internal exact reconciliation removes stale public URLs after public-to-private changes or managed keys for null resource bindings. It is not a user removal API and preserves unrelated CG environment values.
-
-## Database
-
-The server-only DB client uses `process.env.DATABASE_URL` and `process.env.COMWIT_CLOUD_TOKEN` for libSQL. Retain the selected ID in paired `COMWIT_DATABASE_ID`. Accept Cloud HTTPS and libsql: URLs while preserving paths; reject URL credentials, queries, and fragments.
-
-Drizzle configuration runs in Node outside React, so it loads `.env` directly and reads `process.env` without importing server-only `config.ts`. Ordinary server code continues using `config.ts`. Define every `config` entry as a getter that reads environment values inside it; consumers keep using `config.KEY`. Never snapshot environment values at import time. `custom/server-config-getters` enforces this.
-
-Review all SQL generated by `pnpm drizzle-kit generate`. Run `pnpm drizzle-kit migrate` only after the user separately confirms remote application. Seed/query operations use project-owned server-only scripts or repositories through the configured Drizzle client.
-
-## Storage
-
-Use the Comwit Cloud presign API, without an S3 SDK. `src/server/storage/index.ts` obtains PUT/GET/DELETE URLs using `COMWIT_PROJECT`, `COMWIT_STORAGE_ID`, and `COMWIT_CLOUD_TOKEN`; server deletion also fetches the presigned DELETE URL. Storage ID, endpoint, bucket, and optional public URL come from environment values, never project-specific tracked constants.
-
-MCP `setup_storage` returns ID/endpoint/bucket together and omits the public URL for ready private storage, removing only the old public URL. Public provisioning returns `not_ready`; poll `list_cloud_resources` every five seconds up to six times. Stop immediately on timeout/error/failed, or leave incomplete if the sixth attempt remains pending.
-
-Browser transfers use the exact URL/method/headers returned by the server's official presigned-URL route. Never expose the token to Client Components, response JSON, logs, or `NEXT_PUBLIC_*`. Cloud automatically configures upload CORS during storage setup. Do not add template-level CORS get/set, policy diff, approval steps, or pending blockers. Do not probe Cloud management or runtime presign APIs during resource connection.
-
-## Deploy
-
-Deploy and manage deployment environment variables through the Comwit MCP: commit and push every change, call `publish_project` and check it with `get_deployment_status`; variables use `list_envs`, `upsert_envs` and `delete_env`. If MCP publishing is unavailable for a local project, use **Comwit CLI 0.1.13 or later**, checked with `comwit version`. Upgrade npm installations with `npm install -g comwit-cli@latest`, or standalone installations with `comwit update`, and recheck the version. Confirm the account and existing Cloud project/app, validate, commit/push, then build locally and run `comwit deploy --project "$COMWIT_PROJECT" --app "$COMWIT_APP" --package dist/brrrd`. Match the returned build ID to the active build and verify the deployed page and assets. An empty custom-domain list does not mean there is no URL: use the Cloud app's `default_url` without creating a domain. See [AGENTS.md — Deploy](AGENTS.md#deploy) for when the CLI applies, target loading, status commands and failure recovery. Never print secret values.
-
-Run `pnpm run validate` before deploying. `pnpm run build` repeats the type check as a separate process before `next build` and stops on type errors; Next's own in-build check is off so the two never share one heap. Raise the checker's heap with `TYPECHECK_MAX_OLD_SPACE_SIZE` (MB, default 4096) if a large project needs it. Resource setup must synchronize both deployment configuration and the active session environment; saving a binding alone does not prove preview readiness.
-
-## External contract boundaries
-
-Authoritative sources are [OpenAPI](https://api.cloud.comwit.io/openapi.json) and [Comwit Cloud docs](https://docs.cloud.comwit.io/llms-full.txt).
-
-- CG's `/session` template-selector field remains pending. Do not invent its name before it appears in the contract; the intended value is `comwit`.
-- If the DB data plane rejects `COMWIT_CLOUD_TOKEN`, stop with `ExternalContractPendingError: database_comwit_token_auth`.
-- If the storage presign contract differs, stop with the `storage_presign_contract` pending error.
-- If a platform response lacks required IDs/bindings, never guess values or bypass it with Cloud management APIs/manual edits.
+[comwit/template](https://github.com/comwit/template)의 `base`에서 시작했습니다.

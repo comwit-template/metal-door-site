@@ -1,0 +1,281 @@
+/* 주어진 자리 안에 비율대로 들어가는 문. 바닥에 붙는다. */
+.fit {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  place-items: end center;
+}
+.door {
+  /* 문 안에서 1mm. .door 안쪽에서 쓰일 때 계산된다. */
+  --mm: calc(100cqw / var(--w));
+  --turn: 66deg;
+  position: relative;
+  width: min(100cqw, 100cqh * var(--w) / var(--tall));
+  aspect-ratio: var(--w) / var(--h);
+  container-type: inline-size;
+}
+.door[data-swing='pull'] {
+  --turn: -48deg;
+}
+/* 문틀. 문짝보다 조금 밝은 같은 색이다. */
+.door::before {
+  position: absolute;
+  background-color: var(--hex);
+  background-image:
+    linear-gradient(90deg, #ffffff3d, #ffffff14 4%, #00000026 96%, #00000047),
+    linear-gradient(#ffffff2b, transparent 5%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff1f,
+    0 0 0 1px #0000004d,
+    0 0.6cqw 2.4cqw #00000059;
+  content: '';
+  inset: 0;
+}
+.inside,
+.leaves {
+  position: absolute;
+  bottom: 0;
+  inset-inline: calc(var(--jamb) * var(--mm));
+  top: calc(var(--jamb) * var(--mm));
+}
+.inside {
+  overflow: hidden;
+  background: linear-gradient(#ffd793, #fff0d2 55%, #f2bd70);
+}
+.inside img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform: scale(1.1);
+  transform-origin: 50% 60%;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.door[data-open='true'] .inside img {
+  transform: none;
+}
+.inside i {
+  position: absolute;
+  background: #1a0f04;
+  box-shadow: inset 0 0 6cqw #0000008c;
+  inset: 0;
+  opacity: 0.72;
+  transition: opacity 1s;
+}
+.door[data-open='true'] .inside i {
+  opacity: 0;
+}
+
+.leaves {
+  perspective: calc(3400 * var(--mm));
+  perspective-origin: 50% 52%;
+}
+.leaf {
+  --side: 1;
+  position: absolute;
+  top: 0;
+  bottom: calc(6 * var(--mm));
+  left: 0;
+  width: calc(var(--leaf) * var(--mm));
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transition: transform 1.15s cubic-bezier(0.5, 0.02, 0.14, 1);
+}
+.leaf[data-hinge='right'] {
+  --side: -1;
+  right: 0;
+  left: auto;
+  transform-origin: 100% 50%;
+}
+.door[data-open='true'] .leaf {
+  transform: rotateY(calc(var(--turn) * var(--side)));
+}
+.face {
+  position: absolute;
+  overflow: hidden;
+  background-color: var(--hex);
+  background-image:
+    url('/site/door/steel.webp'),
+    linear-gradient(104deg, #ffffff30, #ffffff0a 34%, #0000000d 62%, #00000033);
+  background-blend-mode: soft-light, normal;
+  background-size:
+    calc(1100 * var(--mm)) auto,
+    100% 100%;
+  box-shadow:
+    inset 0 0 0 max(1px, calc(4 * var(--mm))) #00000038,
+    inset max(1px, calc(9 * var(--mm))) max(1px, calc(9 * var(--mm))) 0 #ffffff24,
+    inset calc(-9 * var(--mm)) calc(-9 * var(--mm)) 0 #0000001f;
+  inset: 0;
+}
+/* 열리면 안쪽 빛이 문짝에 닿는다. 당겨서 여는 문은 반대로 그늘진다. */
+.shade {
+  position: absolute;
+  background: linear-gradient(90deg, #00000052, #0000 46%, #ffc87a38);
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.leaf[data-hinge='right'] .shade {
+  transform: scaleX(-1);
+}
+.door[data-open='true'] .shade {
+  opacity: 1;
+}
+.door[data-swing='pull'] .shade {
+  background: linear-gradient(90deg, #00000014, #0000006e);
+}
+.pane {
+  position: absolute;
+  top: calc(var(--y) * var(--mm));
+  left: calc(var(--x) * var(--mm));
+  width: calc(var(--pw) * var(--mm));
+  height: calc(var(--ph) * var(--mm));
+  background: linear-gradient(118deg, #ffffff73 0 22%, transparent 22.5% 31%, #ffffff40 31.5% 37%, transparent 37.5%),
+    url('/site/door/glass.webp') 50% 50% / cover;
+  box-shadow:
+    0 0 0 calc(18 * var(--mm)) color-mix(in srgb, var(--hex), #000 24%),
+    0 0 0 calc(21 * var(--mm)) #ffffff2e,
+    inset 0 0 calc(40 * var(--mm)) #0000003d;
+}
+.handle {
+  position: absolute;
+  top: calc(var(--y) * var(--mm));
+  right: calc(var(--x) * var(--mm));
+  width: calc(var(--pw) * var(--mm));
+  max-width: none;
+  height: calc(var(--ph) * var(--mm));
+  filter: drop-shadow(calc(8 * var(--mm)) calc(12 * var(--mm)) calc(8 * var(--mm)) #00000080);
+}
+.leaf[data-hinge='right'] .handle {
+  right: auto;
+  left: calc(var(--x) * var(--mm));
+  transform: scaleX(-1);
+}
+/* 문짝 두께. 당겨서 열면 여는 쪽 끝이 보인다. */
+.edge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(42 * var(--mm));
+  height: 100%;
+  background: color-mix(in srgb, var(--hex), #000 38%);
+  transform: rotateY(-90deg);
+  transform-origin: 100% 50%;
+}
+.leaf[data-hinge='right'] .edge {
+  right: auto;
+  left: 0;
+  transform: rotateY(90deg);
+  transform-origin: 0 50%;
+}
+.closer {
+  position: absolute;
+  top: calc(36 * var(--mm));
+  left: calc(70 * var(--mm));
+  width: calc(250 * var(--mm));
+  max-width: 60%;
+  height: auto;
+  filter: drop-shadow(0 calc(8 * var(--mm)) calc(6 * var(--mm)) #00000066);
+}
+.leaf[data-hinge='right'] .closer {
+  right: calc(70 * var(--mm));
+  left: auto;
+  transform: scaleX(-1);
+}
+.hinge {
+  position: absolute;
+  top: calc(var(--y) * var(--mm));
+  left: calc(-13 * var(--mm));
+  width: calc(20 * var(--mm));
+  max-width: none;
+  height: calc(118 * var(--mm));
+  filter: drop-shadow(0 0 calc(5 * var(--mm)) #00000080);
+}
+.hinge[data-hinge='right'] {
+  right: calc(-13 * var(--mm));
+  left: auto;
+}
+
+/* 잰 크기. 아직 재지 않은 문은 흐리게 어림만 보여 준다. */
+.across,
+.tall {
+  position: absolute;
+  color: var(--dim, #fff);
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.3s;
+}
+.across[data-measured='false'],
+.tall[data-measured='false'] {
+  opacity: 0.6;
+}
+.across {
+  display: grid;
+  height: 12px;
+  border: solid currentColor;
+  border-width: 0 1.5px;
+  background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 1.5px no-repeat;
+  bottom: calc(100% + 12px);
+  inset-inline: 0;
+}
+.across span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translate(-50%, 1px);
+}
+.tall {
+  width: 12px;
+  border: solid currentColor;
+  border-width: 1.5px 0;
+  background: linear-gradient(currentColor, currentColor) 50% 50% / 1.5px 100% no-repeat;
+  inset-block: 0;
+  right: calc(100% + 12px);
+}
+.tall span {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-right: 5px;
+  transform: translateY(-50%);
+}
+
+/* 앞으로 열린 문짝이 치수를 가리지 않게 잠시 숨긴다. */
+.door[data-open='true'][data-swing='pull'] .across {
+  opacity: 0;
+}
+
+/* 첫 화면에서 한 번만 닫힌 채로 시작한다. */
+.door[data-intro] .leaf {
+  animation: swing 1.7s 0.45s cubic-bezier(0.55, 0.04, 0.16, 1) backwards;
+}
+.door[data-intro] .inside i {
+  animation: dark 1.5s 0.55s backwards;
+}
+.door[data-intro] .shade {
+  animation: unlit 1.4s 0.7s backwards;
+}
+@keyframes swing {
+  from {
+    transform: rotateY(0);
+  }
+}
+@keyframes dark {
+  from {
+    opacity: 0.72;
+  }
+}
+@keyframes unlit {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door *,
+  .door[data-intro] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

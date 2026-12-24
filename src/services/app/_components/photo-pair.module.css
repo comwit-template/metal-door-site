@@ -1,0 +1,88 @@
+/* 한 장 안에서 전과 후가 한 줄 빛으로 갈린다. --cut 이 경계다. */
+@property --cut {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 50%;
+}
+.pair {
+  --cut: 50%;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 4px;
+  background: var(--field-soft);
+  isolation: isolate;
+}
+.pair img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  user-select: none;
+}
+.pair img + img {
+  clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+}
+.pair i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 5px;
+  background: var(--light);
+  box-shadow: 0 0 22px 3px #ffc873b8;
+  transform: translateX(-50%);
+}
+.pair span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 700;
+  padding: 0.5em 0.95em;
+}
+.pair span + span {
+  right: 0;
+  left: auto;
+  background: var(--light);
+  color: var(--ink);
+}
+.reveal {
+  transition: --cut 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  a:hover .reveal {
+    --cut: 14%;
+  }
+}
+.compare {
+  cursor: ew-resize;
+  outline: none;
+  touch-action: pan-y;
+}
+/* 문 손잡이처럼 세로로 긴 손잡이 */
+.handle {
+  position: absolute;
+  top: 50%;
+  left: var(--cut);
+  display: grid;
+  width: 34px;
+  height: clamp(88px, 8vw, 120px);
+  place-items: center;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #aeb6b7, #f4f6f5 32%, #cdd3d3 60%, #8f9899);
+  box-shadow: 0 6px 16px #04191d66;
+  color: var(--ink);
+  transform: translate(-50%, -50%);
+}
+.compare:focus-visible .handle {
+  outline: 3px solid var(--light);
+  outline-offset: 3px;
+}
+.handle svg {
+  width: 24px;
+  height: 24px;
+}

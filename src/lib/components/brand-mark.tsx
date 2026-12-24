@@ -1,51 +1,11 @@
-'use client'
-
-/** Comwit symbol: two silhouettes and a blue gradient, with no background. */
-
-import { useId } from 'react'
-
-type BrandMarkProps = {
-  size?: number
-  className?: string
-}
-
-export function BrandMark({ size = 44, className }: BrandMarkProps) {
-  const inner = Math.round(size * 0.72)
-  const gid = useId()
-  const frontId = `${gid}-front`
-  const backId = `${gid}-back`
+/** 살짝 열린 문. 문틀 안에서 문짝이 비스듬히 열려 있다. 탭 아이콘과 공유 이미지도 이 모양을 쓴다. */
+export function BrandMark({ className }: { className?: string }) {
   return (
-    <span
-      aria-hidden="true"
-      className={`inline-flex items-center justify-center ${className ?? ''}`}
-      style={{
-        width: size,
-        height: size,
-      }}
-    >
-      <svg viewBox="0 0 24 24" width={inner} height={inner} fill="none">
-        <defs>
-          <linearGradient id={frontId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#7EA3F5" />
-            <stop offset="100%" stopColor="#4A6DD8" />
-          </linearGradient>
-          <linearGradient id={backId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#4C6CC4" />
-            <stop offset="100%" stopColor="#2E4A9C" />
-          </linearGradient>
-        </defs>
-
-        {/* Rear figure (left). */}
-        <circle cx="9" cy="7.5" r="2.8" fill={`url(#${backId})`} />
-        <path d="M4 20 C4 14.5 6 12.5 9 12.5 C12 12.5 14 14.5 14 20 Z" fill={`url(#${backId})`} />
-
-        {/* Front figure (right). */}
-        <circle cx="15" cy="7.5" r="2.8" fill={`url(#${frontId})`} />
-        <path
-          d="M10 20 C10 14.5 12 12.5 15 12.5 C18 12.5 20 14.5 20 20 Z"
-          fill={`url(#${frontId})`}
-        />
-      </svg>
-    </span>
+    <svg viewBox="0 0 30 36" aria-hidden="true" className={className}>
+      <path d="M0 36V0h30v36h-4.5V4.5h-21V36Z" fill="currentColor" />
+      {/* 문짝은 바탕색 그대로 두고 문틈의 빛만 칠한다. */}
+      <path d="M4.5 4.5h21V36H18V8.2Z" fill="var(--light, #ffcf86)" />
+      <path d="M13.6 20.2h1.9v4.4h-1.9Z" fill="var(--light, #ffcf86)" />
+    </svg>
   )
 }

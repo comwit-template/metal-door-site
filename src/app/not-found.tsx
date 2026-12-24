@@ -1,20 +1,15 @@
 import Link from "next/link";
 
-import { Button } from "@/lib/components/ui/button";
+import { slitButton } from "@/services/app/_components/slit-button";
 
 export default function NotFound() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
-      <p className="text-display-lg text-muted-foreground">404</p>
-      <h1 className="text-display-sm text-foreground">
-        페이지를 찾을 수 없습니다
-      </h1>
-      <p className="text-body text-muted-foreground">
-        주소가 바뀌었거나, 삭제된 페이지일 수 있어요.
-      </p>
-      <Button asChild className="mt-4">
-        <Link href="/">홈으로 돌아가기</Link>
-      </Button>
+    <main className="flex min-h-dvh flex-col items-start justify-center gap-6 bg-field px-[8vw] text-white">
+      <h1 className="type-title">없는 페이지예요.</h1>
+      <p className="type-body">주소가 바뀌었거나 지워진 페이지일 수 있어요.</p>
+      <Link href="/" className={slitButton({ tone: "light" })}>
+        홈으로 가기
+      </Link>
     </main>
   );
 }

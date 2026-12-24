@@ -1,0 +1,31 @@
+/* 밝은 벽과 바닥. 어떤 색 문을 세워도 또렷하게 보인다. */
+.stage {
+  --dim: var(--ink);
+  --ground: 11%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background:
+    linear-gradient(#aab7b6, #c4cecd) 0 100% / 100% var(--ground) no-repeat,
+    radial-gradient(90% 80% at 50% 30%, #f7faf9, #d3dcdb);
+  isolation: isolate;
+}
+.stage > div {
+  position: absolute;
+  bottom: var(--ground);
+  inset-inline: 74px 40px;
+  top: 38px;
+}
+.toggle {
+  position: absolute;
+  z-index: 1;
+  right: 10px;
+  bottom: 10px;
+  height: 40px;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 0 14px;
+}

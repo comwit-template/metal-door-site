@@ -1,0 +1,21 @@
+import { doorSpecSchema, type DoorSpec } from './door'
+
+/** 고르던 문을 이 탭에만 남긴다. 저장을 막은 브라우저나 미리보기 창에서도 고르기는 되게 오류를 삼킨다. */
+const KEY = 'site:door'
+
+export function keepDoor(spec: DoorSpec | null) {
+  try {
+    if (spec) sessionStorage.setItem(KEY, JSON.stringify(spec))
+    else sessionStorage.removeItem(KEY)
+  } catch {
+    // 새로고침하면 다시 골라야 할 뿐이다.
+  }
+}
+
+export function keptDoor(): DoorSpec | null {
+  try {
+    return doorSpecSchema.safeParse(JSON.parse(sessionStorage.getItem(KEY) ?? 'null')).data ?? null
+  } catch {
+    return null
+  }
+}

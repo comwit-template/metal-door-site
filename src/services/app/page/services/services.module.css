@@ -1,0 +1,39 @@
+.row {
+  display: grid;
+  align-items: center;
+  gap: clamp(28px, 4.6vw, 76px);
+  grid-template-columns: 1.35fr 1fr;
+}
+.row + .row {
+  border-top: 1px solid #0a2c3224;
+  margin-top: clamp(36px, 4.2vw, 68px);
+  padding-top: clamp(36px, 4.2vw, 68px);
+}
+.row > img {
+  width: 100%;
+  border-radius: 4px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.door {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+  margin-top: clamp(24px, 2.4vw, 38px);
+}
+.door > div:first-child {
+  width: 84px;
+  height: 148px;
+  flex-shrink: 0;
+}
+.door p {
+  font-size: 16px;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+@media (max-width: 800px) {
+  .row {
+    gap: 20px;
+    grid-template-columns: 100%;
+  }
+}
