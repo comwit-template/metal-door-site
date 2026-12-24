@@ -70,7 +70,7 @@
   display: contents;
   color: #2f6d75;
   font-family: var(--font-head);
-  font-size: min(8.9vw, var(--tall) * 0.175);
+  font-size: min(8.6vw, var(--tall) * 0.165);
   font-weight: 900;
   letter-spacing: -0.065em;
   line-height: 1.1;
@@ -84,7 +84,9 @@
 }
 .hero h1 span {
   grid-row: 1;
-  margin-bottom: var(--ground);
+  align-self: start;
+  /* 글씨 윗선을 문틀 윗선에 맞춘다. */
+  margin-top: calc(var(--tall) * 0.07 - 0.04em);
 }
 .hero h1 b {
   display: block;
