@@ -24,6 +24,7 @@ afterEach(() => close())
 const sizes = Object.fromEntries(
   [
     sampleData.content.hero.room,
+    sampleData.content.contact.image,
     ...sampleData.content.door.handles.map((handle) => handle.image),
     ...sampleData.content.services.map((service) => service.image),
     ...sampleData.works.flatMap((item) => item.photos.map((photo) => photo.image)),
@@ -46,6 +47,7 @@ const photos = (): Record<string, ImageAsset> =>
 const local = <T>(value: T): T =>
   JSON.parse(JSON.stringify(value).replaceAll('https://assets.invalid', ''))
 const first = { page: 1, limit: 3 }
+const [firstId, secondId] = sampleData.works.map(({ id }) => id)
 const all = { page: 1, limit: 24 }
 
 it('옮긴 뒤에도 고객 화면이 견본과 같다', async () => {
@@ -62,14 +64,14 @@ it('다시 실행해도 주인이 고치고 지운 것을 그대로 둔다', asy
   await seedSite(photos())
   const content = (await siteRepository.find())!
   await siteRepository.save({ ...content, company: { ...content.company, name: '우리 업체' } })
-  const { id, ...stairwell } = (await work.find('stairwell'))!
-  await workRepository.update(id, { ...stairwell, title: '고친 제목' })
-  await workRepository.remove('villa')
+  const { id, ...rest } = (await work.find(firstId))!
+  await workRepository.update(id, { ...rest, title: '고친 제목' })
+  await workRepository.remove(secondId)
 
   expect(await seedSite(photos())).toEqual({ added: 0, siteKept: true })
   expect((await site.find())!.company.name).toBe('우리 업체')
-  expect((await work.find('stairwell'))!.title).toBe('고친 제목')
-  expect(await work.find('villa')).toBeNull()
+  expect((await work.find(firstId))!.title).toBe('고친 제목')
+  expect(await work.find(secondId)).toBeNull()
 })
 
 it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () => {
@@ -77,12 +79,12 @@ it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () =
   let calls = 0
   const spy = vi.spyOn(workRepository, 'create').mockImplementation((...args) => {
     calls += 1
-    return calls > 2 ? Promise.reject(new Error('offline')) : create(...args)
+    return calls === sampleData.works.length ? Promise.reject(new Error('offline')) : create(...args)
   })
   await expect(seedSite(photos())).rejects.toThrow('offline')
   spy.mockRestore()
   expect(await seedSite(photos())).toEqual({
-    added: sampleData.works.length - 2,
+    added: 1,
     siteKept: false,
   })
   expect(local(await work.findAll(all))).toEqual(await sampleWork.findAll(all))
@@ -90,10 +92,10 @@ it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () =
 
 it('숨긴 기록는 고객 화면에 나오지 않는다', async () => {
   await seedSite(photos())
-  const { id, ...stairwell } = (await work.find('stairwell'))!
-  await workRepository.update(id, { ...stairwell, published: false })
-  expect(await work.find('stairwell')).toBeNull()
-  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain('stairwell')
+  const { id, ...rest } = (await work.find(firstId))!
+  await workRepository.update(id, { ...rest, published: false })
+  expect(await work.find(firstId)).toBeNull()
+  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain(firstId)
   expect((await workRepository.findAll({ publishedOnly: false }, all)).total).toBe(
     sampleData.works.length,
   )

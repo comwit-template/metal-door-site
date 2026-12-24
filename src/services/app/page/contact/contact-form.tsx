@@ -24,9 +24,9 @@ const { form, consent } = siteCopy
 const ORDER = ['kind', 'door', 'area', 'wantedDate', 'note', 'phone', 'agreed'] as const
 type Field = (typeof ORDER)[number]
 
-const inputLook = 'h-14 rounded-[4px] border border-ink/30 bg-white px-4 text-[18px]'
+const inputLook = 'h-14 rounded-none border border-ink/25 bg-transparent px-4 text-[17px]'
 /** 이름과 오류는 단추 묶음(FieldGroup)과 같은 크기로 맞춘다. */
-const field = 'gap-3! [&_label]:text-[18px] [&_label]:font-extrabold [&_p]:text-[15px] [&_p]:font-semibold'
+const field = 'gap-3! [&_label]:text-[16px] [&_label]:font-semibold [&_p]:text-[15px] [&_p]:font-medium'
 
 export function ContactForm() {
   const { services } = useContent()
@@ -76,7 +76,7 @@ export function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={submit} className="grid max-w-[820px] gap-10">
+    <form noValidate onSubmit={submit} className="grid max-w-[820px] gap-12">
       <FieldGroup name="kind" label={form.kind.label} error={errors.kind}>
         <Choices
           options={services.map(({ title }) => title)}
@@ -96,7 +96,7 @@ export function ContactForm() {
             <Button
               variant="plain"
               size="none"
-              className="min-h-11 text-[16px] font-bold underline underline-offset-4"
+              className="min-h-11 text-[15px] font-medium underline underline-offset-4"
               onClick={actions.clear}
             >
               {form.door.remove}
@@ -134,7 +134,7 @@ export function ContactForm() {
       <FieldGroup name="wantedDate" label={form.date.label} error={errors.wantedDate}>
         <div className="flex flex-wrap gap-2">
           <DatePicker
-            className={cn(inputLook, 'w-[230px] font-bold')}
+            className={cn(inputLook, 'w-[220px]')}
             value={dateUnknown ? '' : wantedDate}
             min={kstToday()}
             triggerProps={{ 'aria-label': form.date.label }}
@@ -194,15 +194,15 @@ export function ContactForm() {
         </TextField>
       </div>
 
-      <div id="field-agreed" className="border-t-2 border-ink/20 pt-6">
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[18px] font-extrabold">
+      <div id="field-agreed" className="border-t border-ink/15 pt-6">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[16px] font-semibold">
           <Checkbox
             checked={agreed}
             onCheckedChange={(value) => {
               setAgreed(value)
               clear('agreed')
             }}
-            className="size-6 rounded-[3px] border-ink/50 bg-white"
+            className="size-6 rounded-none border-ink/50 bg-transparent"
           />
           {consent.label}
         </label>
@@ -229,7 +229,7 @@ export function ContactForm() {
           </p>
         ) : null}
         {sampleSite ? (
-          <p className="mb-3 text-[16px] font-semibold">
+          <p className="mb-3 text-[15px] opacity-80">
             견본 홈페이지예요. 문의는 이 브라우저에만 남고 실제로 접수되지 않아요.
           </p>
         ) : null}
@@ -238,7 +238,7 @@ export function ContactForm() {
           variant="plain"
           size="none"
           disabled={inquiry.isSending}
-          className={cn(slitButton(), 'h-16 w-full text-[20px]')}
+          className={cn(slitButton(), 'h-15 w-full text-[17px]')}
         >
           {inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
         </Button>

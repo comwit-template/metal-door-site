@@ -2,14 +2,13 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowRightIcon, MapPinIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { Door } from '@/lib/components/door'
 import { lookOf, siteCopy } from '@/lib/site'
 import { slitButton, useContent, useDoor } from '@/services/app/_components'
 import styles from './home.module.css'
 
-/** 닫힌 문이 한 번 열리고 안의 빛이 바닥과 글씨에 닿는다. 문을 누르면 닫고 여는 것을 다시 볼 수 있다. */
+/** 이름 한가운데의 문이 한 번 열리고, 안의 빛이 바닥과 오른쪽 글씨에 닿는다. 문을 누르면 다시 닫고 열 수 있다. */
 export function Hero() {
   const { company, hero, door: options } = useContent()
   const { look: start } = useDoor()
@@ -17,19 +16,23 @@ export function Hero() {
   const [touched, setTouched] = useState(false)
   const look = lookOf(hero.door, options) ?? start
   return (
-    <section className={styles.hero} data-open={open} data-intro={!touched || undefined}>
+    <section
+      className={styles.hero}
+      data-open={open}
+      data-hinge={look.leaves === 2 ? 'both' : look.hinge}
+      data-intro={!touched || undefined}
+      style={{ '--ratio': look.width / look.height } as React.CSSProperties}
+    >
       <picture>
         <source media="(max-width: 800px)" srcSet="/site/door/wall-m.webp" />
         <img src="/site/door/wall.webp" alt="" fetchPriority="high" draggable="false" />
       </picture>
       <i className={styles.halo} />
       <i className={styles.spill} />
-      <h1>
-        {hero.headline.map((words) => (
-          <span key={words}>
-            {words.split(' ').map((word) => (
-              <b key={word}>{word} </b>
-            ))}
+      <h1 aria-label={`${company.name}. ${hero.intro}`}>
+        {hero.headline.map((words, index) => (
+          <span key={index} aria-hidden="true">
+            {words}
           </span>
         ))}
       </h1>
@@ -45,17 +48,13 @@ export function Hero() {
           }}
         />
       </div>
-      <p className={styles.area}>
-        <MapPinIcon />
-        {company.area}
+      <p className={styles.intro}>
+        {hero.intro}
+        <span>{company.area}</span>
       </p>
       <div className={styles.go}>
-        <Link href="/#door" className={slitButton({ tone: 'light' })}>
+        <Link href="/#door" className={slitButton({ tone: 'line' })}>
           {siteCopy.nav.door}
-        </Link>
-        <Link href="/contact" className={slitButton({ tone: 'line' })}>
-          {siteCopy.nav.contact}
-          <ArrowRightIcon />
         </Link>
       </div>
     </section>

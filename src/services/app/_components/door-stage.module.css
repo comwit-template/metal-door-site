@@ -4,10 +4,9 @@
   --ground: 11%;
   position: relative;
   overflow: hidden;
-  border-radius: 4px;
   background:
-    linear-gradient(#aab7b6, #c4cecd) 0 100% / 100% var(--ground) no-repeat,
-    radial-gradient(90% 80% at 50% 30%, #f7faf9, #d3dcdb);
+    linear-gradient(#c3c4be, #d3d3cd) 0 100% / 100% var(--ground) no-repeat,
+    radial-gradient(100% 90% at 50% 30%, #efeee9, #dcdbd4);
   isolation: isolate;
 }
 .stage > div {
@@ -19,13 +18,15 @@
 .toggle {
   position: absolute;
   z-index: 1;
-  right: 10px;
-  bottom: 10px;
-  height: 40px;
-  border-radius: 3px;
-  background: var(--ink);
-  color: #fff;
+  right: 14px;
+  bottom: calc(var(--ground) / 2);
+  height: 44px;
+  color: var(--ink);
   font-size: 15px;
-  font-weight: 700;
-  padding: 0 14px;
+  font-weight: 500;
+  padding: 0 4px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transform: translateY(50%);
 }

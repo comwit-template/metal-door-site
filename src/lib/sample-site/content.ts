@@ -13,6 +13,8 @@ const photo = (name: string): ImageAsset => ({
   height: 1086,
   thumb: `/site/${name}-s.webp`,
 })
+/** 만드는 것의 세로 사진. */
+const tall = (name: string): ImageAsset => ({ ...photo(name), width: 1120, height: 1400 })
 const stages = (place: string, middle?: string) => [
   { label: '작업 전', image: photo(`${place}-before`) },
   ...(middle ? [{ label: middle, image: photo(`${place}-during`) }] : []),
@@ -49,23 +51,25 @@ const door = (change: Partial<DoorSpec> = {}): DoorSpec => ({
 
 export const content: SiteContent = {
   company: {
-    name: '여닫이금속',
+    name: 'HALFLIGHT',
     phone: '010-0000-0000',
     email: 'hello@example.com',
     owner: '홍길동',
     businessNumber: '000-00-00000',
     address: '경기도 ○○시 ○○로 00',
     area: '서울 · 경기 · 인천',
+    hours: '평일 09:00 – 18:00',
   },
   hero: {
-    headline: ['단단히 닫고', '가볍게 엽니다'],
-    door: door({ leaves: 2, swing: 'push', handle: 'pull', size: { width: 1800, height: 2400 } }),
+    headline: ['HALF', 'LIGHT'],
+    intro: '방화문과 현관문, 난간과 계단을 짓습니다.',
+    door: door({ swing: 'push', handle: 'pull', size: { width: 1150, height: 2600 } }),
     room: { url: '/site/door/room.webp', width: 1086, height: 1448, thumb: '/site/door/room-s.webp' },
   },
   door: {
     note: '어림 그림이에요. 재질과 가격은 현장을 보고 정해요.',
     colors: [
-      { id: 'teal', name: '청록', hex: '#0f4f57', shown: true },
+      { id: 'teal', name: '짙은 청록', hex: '#173f44', shown: true },
       { id: 'charcoal', name: '먹색', hex: '#2a2e30', shown: true },
       { id: 'gray', name: '쥐색', hex: '#737b7e', shown: true },
       { id: 'white', name: '흰색', hex: '#e8e9e5', shown: true },
@@ -93,37 +97,43 @@ export const content: SiteContent = {
     {
       title: '방화문',
       body: '계단실과 복도, 기계실에 다는 철문입니다. 그 자리에 인정받은 제품이 필요한지 먼저 확인하고, 틀부터 수평을 맞춰 답니다.',
-      image: photo('work-fire'),
+      price: '',
+      image: tall('work-fire'),
       door: door({ window: 'small' }),
     },
     {
       title: '철제 현관문',
       body: '집과 사무실의 앞문입니다. 쓰던 도어락을 옮겨 달 수 있는지 살피고, 고무와 문턱을 맞춰 바람이 새는 틈을 막습니다.',
-      image: photo('work-front'),
+      price: '',
+      image: tall('work-front'),
       door: door({ color: 'ivory', handle: 'lock' }),
     },
     {
       title: '난간',
       body: '옥상과 베란다, 계단 옆에 세웁니다. 바닥의 속 상태를 보고 고정하는 방법을 정하고, 살 간격을 고르게 맞춥니다.',
-      image: photo('work-railing'),
+      price: '',
+      image: tall('work-railing'),
       door: null,
     },
     {
       title: '철제 계단',
       body: '바깥 계단과 복층 계단을 짭니다. 오르내리는 높이를 재서 단을 나누고, 디딤판은 미끄럽지 않은 것으로 답니다.',
-      image: photo('work-stairs'),
+      price: '',
+      image: tall('work-stairs'),
       door: null,
     },
     {
       title: '금속 창호',
       body: '가게 앞면과 칸막이에 얇은 철틀을 두릅니다. 유리 무게를 버티는 두께로 짜고, 문이 달리는 자리는 따로 보강합니다.',
-      image: photo('work-window'),
+      price: '',
+      image: tall('work-window'),
       door: door({ leaves: 2, color: 'charcoal', handle: 'pull', window: 'wide', size: { width: 1600, height: 2100 } }),
     },
     {
       title: '문 수리',
       body: '처진 문을 바로 세우고 경첩, 손잡이, 도어클로저를 바꿉니다. 고쳐서 쓸 수 있으면 새 문을 권하지 않습니다.',
-      image: photo('work-repair'),
+      price: '',
+      image: tall('work-repair'),
       door: null,
     },
   ],
@@ -133,8 +143,9 @@ export const content: SiteContent = {
     items: [],
   },
   contact: {
-    title: '전화로 물어보셔도 돼요',
-    body: '문이나 난간 사진을 문자로 보내 주시면 더 빨라요.',
+    title: '전화 상담',
+    body: '문이나 난간 사진을 문자로 보내 주시면 빠르게 답해 드려요.',
+    image: { url: '/site/slit.webp', width: 1672, height: 941, thumb: '/site/slit-s.webp' },
   },
 }
 

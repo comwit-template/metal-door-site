@@ -32,7 +32,7 @@ export function WorkListSkeleton() {
     <div className={grid}>
       {[0, 1, 2, 3].map((key) => (
         <div key={key}>
-          <Skeleton className="aspect-[4/3] w-full rounded-[4px]" />
+          <Skeleton className="aspect-[4/3] w-full rounded-none" />
           <Skeleton className="mt-5 h-7 w-2/3" />
           <Skeleton className="mt-3 h-5 w-1/2" />
         </div>

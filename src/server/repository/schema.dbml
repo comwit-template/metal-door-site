@@ -24,6 +24,7 @@ Table site_profile {
   business_number text [not null]
   address text [not null]
   area text [not null, note: '다니는 지역']
+  hours text [not null, note: '전화를 받는 시간. 비우면 안 나온다']
   page text [not null, note: '첫 화면, 문 선택지, 만드는 것, 서류, 안내 JSON (siteContentSchema)']
   created_at integer [not null]
   updated_at integer [not null]

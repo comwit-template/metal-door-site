@@ -21,10 +21,14 @@ export const siteContentSchema = z.object({
     address: line(100),
     /** 다니는 지역. 첫 화면과 맨 아래에 나온다. */
     area: line(40),
+    /** 전화를 받는 시간. 비우면 나오지 않는다. */
+    hours: z.string().trim().max(60, '60자까지 쓸 수 있어요.'),
   }),
   hero: z.object({
-    /** 문 양옆에 서는 큰 글씨. 띄어 쓴 자리에서 줄을 나눈다. */
+    /** 문 양옆에 서는 큰 글씨. 상호를 둘로 나누거나 짧은 두 낱말을 쓴다. */
     headline: z.tuple([line(8), line(8)]),
+    /** 무엇을 하는 곳인지 한 줄. */
+    intro: line(50),
     /** 첫 화면에서 열리는 문. */
     door: doorSpecSchema,
     /** 문이 열리면 보이는 안쪽 사진. */
@@ -37,6 +41,9 @@ export const siteContentSchema = z.object({
       z.object({
         title: line(12),
         body: line(200),
+        /** 업체가 알려 준 가격 한 줄. 비우면 나오지 않는다. */
+        price: z.string().trim().max(40, '40자까지 쓸 수 있어요.'),
+        /** 세로로 긴 사진. */
         image: photoSchema,
         /** 이 일에 어울리는 문. 누르면 고르기에 담긴다. 문이 아닌 일은 비워 둔다. */
         door: doorSpecSchema.nullable(),
@@ -59,7 +66,8 @@ export const siteContentSchema = z.object({
       .array(z.object({ name: line(30), number: line(40), image: photoSchema.nullable() }))
       .max(12, '12개까지 넣을 수 있어요.'),
   }),
-  contact: z.object({ title: line(20), body: line(60) }),
+  /** 맨 아래 연락처 띠. */
+  contact: z.object({ title: line(20), body: line(60), image: photoSchema }),
 })
 export type SiteContent = z.infer<typeof siteContentSchema>
 

@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { ArrowRightIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { siteCopy, workLine } from '@/lib/site'
-import { ComparePhoto, slitButton } from '@/services/app/_components'
+import { ComparePhoto, SectionTitle, slitButton } from '@/services/app/_components'
 import { useWork } from '@/services/app/state/work'
 import styles from './home.module.css'
 
@@ -19,7 +19,7 @@ export function Works() {
   return (
     <section className={styles.works}>
       <div className={styles.words}>
-        <h2 className="type-title">{siteCopy.nav.works}</h2>
+        <SectionTitle en={siteCopy.titles.works} ko={siteCopy.nav.works} />
         <div>
           <h3 className="type-heading">
             <Link href={`/works/${shown.id}`}>{shown.title}</Link>
@@ -48,7 +48,7 @@ export function Works() {
             </li>
           ))}
         </ul>
-        <Link href="/works" className={slitButton({ tone: 'line' })}>
+        <Link href="/works" className={slitButton({ tone: 'paper' })}>
           모두 보기
           <ArrowRightIcon />
         </Link>

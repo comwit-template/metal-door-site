@@ -9,6 +9,14 @@ export const siteCopy = {
     works: '작업 기록',
     contact: '견적 문의',
   },
+  /** 구간의 영어 제목. 아래에 같은 뜻의 한국어를 작게 붙인다. */
+  titles: {
+    door: 'Your door',
+    services: 'What we make',
+    works: 'Works',
+    papers: 'Documents',
+    contact: 'Contact',
+  },
   /** 사진을 더할 때 붙는 이름. 첫 번째가 전, 마지막이 후로 비교된다. */
   stages: ['작업 전', '작업 후'],
   before: '전',

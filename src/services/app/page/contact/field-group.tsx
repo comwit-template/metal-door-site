@@ -16,13 +16,13 @@ export function FieldGroup({
 }) {
   return (
     <div id={`field-${name}`} role="group" aria-labelledby={`label-${name}`}>
-      <p id={`label-${name}`} className="text-[18px] font-extrabold">
+      <p id={`label-${name}`} className="text-[16px] font-semibold">
         {label}
       </p>
       {hint ? <p className="mt-1 text-[15px] text-ink/75">{hint}</p> : null}
       <div className="mt-3">{children}</div>
       {error ? (
-        <p role="alert" className="mt-2 text-[15px] font-semibold text-destructive-strong">
+        <p role="alert" className="mt-2 text-[15px] font-medium text-destructive-strong">
           {error}
         </p>
       ) : null}

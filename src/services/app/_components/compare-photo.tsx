@@ -56,7 +56,7 @@ export function ComparePhoto({ work }: { work: Pick<WorkView, 'title' | 'photos'
       <span>{before.label}</span>
       <span>{after.label}</span>
       <div className={styles.handle} aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
           <path d="m8.5 6-6 6 6 6M15.5 6l6 6-6 6" />
         </svg>
       </div>

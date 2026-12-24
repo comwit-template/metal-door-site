@@ -17,6 +17,7 @@ const COMPANY = [
   ['name', '업체 이름'],
   ['phone', '전화번호'],
   ['area', '다니는 지역'],
+  ['hours', '전화 받는 시간'],
   ['email', '이메일'],
   ['owner', '대표'],
   ['businessNumber', '사업자등록번호'],
@@ -70,6 +71,13 @@ export function SiteForm({ content }: { content: SiteContent }) {
             </TextField>
           ))}
         </div>
+        <TextField label="무엇을 하는 곳인지 한 줄" required>
+          <Input
+            value={hero.intro}
+            maxLength={50}
+            onChange={(event) => patch('hero', { intro: event.target.value })}
+          />
+        </TextField>
         <div className="grid gap-4 sm:grid-cols-[180px_1fr]">
           <div>
             <p className="mb-2 text-label font-semibold">문 안쪽 사진</p>
@@ -95,7 +103,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
             <TextField
               key={key}
               label={label}
-              required={key !== 'email'}
+              required={key !== 'email' && key !== 'hours'}
               className={key === 'address' ? 'sm:col-span-2' : undefined}
             >
               <Input
@@ -136,7 +144,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
         <PaperList items={papers.items} onChange={(items) => patch('papers', { items })} />
       </AdminSection>
 
-      <AdminSection title="전화번호가 크게 나오는 띠">
+      <AdminSection title="맨 아래 연락처">
         <div className="grid gap-4 sm:grid-cols-2">
           <TextField label="번호 위" required>
             <Input
@@ -152,6 +160,12 @@ export function SiteForm({ content }: { content: SiteContent }) {
               onChange={(event) => patch('contact', { body: event.target.value })}
             />
           </TextField>
+          <PhotoField
+            label="연락처 뒤의 사진"
+            image={contact.image}
+            className="[&>button]:aspect-video"
+            onChange={(image) => patch('contact', { image })}
+          />
         </div>
       </AdminSection>
 

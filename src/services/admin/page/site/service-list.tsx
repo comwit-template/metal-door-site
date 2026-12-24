@@ -29,6 +29,7 @@ export function ServiceList({
             <PhotoField
               label={service.title || `${index + 1}번째 일`}
               image={service.image}
+              className="[&>button]:aspect-[4/5]"
               onChange={(image) => replace(index, { image })}
             />
             <div className="space-y-4">
@@ -44,6 +45,13 @@ export function ServiceList({
                   value={service.body}
                   maxLength={200}
                   onChange={(event) => replace(index, { body: event.target.value })}
+                />
+              </TextField>
+              <TextField label="가격" helperText="비워 두면 보이지 않아요.">
+                <Input
+                  value={service.price}
+                  maxLength={40}
+                  onChange={(event) => replace(index, { price: event.target.value })}
                 />
               </TextField>
               <DoorField
@@ -71,7 +79,7 @@ export function ServiceList({
         <Button
           variant="outline"
           onClick={() =>
-            onChange([...services, { title: '', body: '', door: null, image: services[0].image }])
+            onChange([...services, { title: '', body: '', price: '', door: null, image: services[0].image }])
           }
         >
           만드는 것 추가

@@ -4,10 +4,10 @@
 
 ## 현장 사진
 
-파일은 `public/site/{장소}-{before,during,after}.webp`와 `public/site/work-{일}.webp`(1448×1086)이고, `-s`가 붙은 것은 목록에 쓰는 작은 파일(720×540)입니다. 원본을 `{장소}/{before,during,after}.png`로 두고 `node scripts/photos.mjs <원본 폴더>`를 실행하면 두 크기가 함께 만들어집니다.
+파일은 `public/site/{장소}-{before,during,after}.webp`와 `public/site/work-{일}.webp`(1120×1400)이고, `-s`가 붙은 것은 목록에 쓰는 작은 파일(720×540)입니다. 원본을 `{장소}/{before,during,after}.png`로 두고 `node scripts/photos.mjs <원본 폴더>`를 실행하면 두 크기가 함께 만들어집니다.
 
 - 한 곳의 사진은 한 대화에서 만듭니다. 뒤의 장은 "앞 사진을 고친 것"이라고 말해야 벽, 바닥, 계단이 같은 자리에 남고 전후 비교가 맞습니다.
-- 새것처럼 반짝이는 곳, 영화 같은 빛은 피합니다. 평범한 곳을 작업 기록용으로 찍은 느낌이어야 합니다.
+- 새것처럼 반짝이는 곳, 영화 같은 빛은 피합니다. 작업 기록은 평범한 곳을 기록용으로 찍은 느낌이어야 합니다. 만드는 것(`editorial`)만 낮은 빛 하나로 찍은 화보입니다.
 - 읽히는 글자가 없는지, 손 모양이 자연스러운지, 경첩과 손잡이가 서로 반대쪽에 있는지 열어 보고 확인합니다.
 
 ## 문의 부속과 철판
@@ -45,7 +45,7 @@
 
 **벽과 바닥**
 
-> Wide landscape 16:9 photo, perfectly frontal and symmetrical, camera at eye level: an empty dark hall. The wall is one flat surface clad in large smooth deep-teal (#0d4349) painted steel panels with a few extremely thin vertical seams, satin finish, dim soft light from above, slightly lighter near the upper middle. It meets a dark teal-grey polished concrete floor in a straight horizontal line exactly at 82 percent of the image height; the floor fills the bottom 18 percent and has a soft faint reflection. No door, no opening, no baseboard, no objects, no lamps, no people, no text.
+> Wide landscape 16:9 architectural photograph, perfectly frontal and symmetrical, camera at eye level: an empty, very dim, quiet hall. One seamless matte wall in very dark petrol green-blue mineral plaster (#0f2a2d), extremely subtle hand-trowelled texture, no seams, no panels, falling off to near black at the left and right edges, a barely lighter area in the middle. It meets a dark honed stone floor in a straight horizontal line exactly at 82 percent of the image height; the floor fills the bottom 18 percent, matte with a faint soft reflection. Refined, expensive, calm. No door, no opening, no baseboard, no objects, no lamps, no people, no text.
 
 **문 안쪽**
 
@@ -119,28 +119,32 @@
 
 > Edit of the first photo of this same place: EXACT same camera position, lens, framing and perspective so the two photos line up when overlaid. Walls, floor, ceiling and surroundings stay at the same pixel positions with the same material and color. Only this changed: the same white door now hangs perfectly straight and is fully closed with even gaps on all sides, a new silver door closer is mounted, a new straight stainless lever, new hinges. The door itself is the same one, wiped clean. The area is swept clean. Nothing else is renovated or repainted. No people.
 
-## 만드는 것 (`work`)
+## 만드는 것과 연락처 (화보) (`editorial`)
 
 **방화문**
 
-> Landscape 4:3 photo, natural documentary look, 35mm lens, true-to-life colors, soft daylight mixed with a little warm lamp light, deep-teal steel as the recurring color, deep focus on the metalwork. No readable text, letters, numbers, logos or watermarks. Inside a tidy small metal workshop, one finished smooth deep-teal steel door leaf in its frame stands upright on a workbench trolley; One adult Korean metalworker in a plain dark-teal work jacket, charcoal trousers and leather work gloves, face turned away or hidden, natural correct hands, correct tools. is fitting the stainless lever handle with a screwdriver.
+> Portrait 4:5 photograph. Architecture magazine photography, medium format, natural light only, restrained palette of deep petrol green, warm grey, pale stone and brushed steel, rich soft shadows, one low warm light source, fine real material texture, very quiet composition with generous empty space, expensive and understated. No readable text, letters, numbers, logos or watermarks. All six photographs of this series look like one campaign shot on one day in one building. A single tall flush steel door in deep petrol green stands a hand-width open in a dark plaster wall; a blade of warm light falls through the gap onto the stone floor and grazes the brushed steel lever. No people.
 
 **철제 현관문**
 
-> Landscape 4:3 photo, natural documentary look, 35mm lens, true-to-life colors, soft daylight mixed with a little warm lamp light, deep-teal steel as the recurring color, deep focus on the metalwork. No readable text, letters, numbers, logos or watermarks. The entrance of a Korean home seen from inside: a new warm-ivory steel front door standing half open with morning light coming in on the clean tiled entry floor, slim blank black digital lock, a pair of shoes and an umbrella stand. No people.
+> Portrait 4:5 photograph. Architecture magazine photography, medium format, natural light only, restrained palette of deep petrol green, warm grey, pale stone and brushed steel, rich soft shadows, one low warm light source, fine real material texture, very quiet composition with generous empty space, expensive and understated. No readable text, letters, numbers, logos or watermarks. All six photographs of this series look like one campaign shot on one day in one building. The quiet entry of a Korean home seen from inside: a tall plain steel front door in warm grey half open, late sun entering low across a pale stone floor and one wooden bench, a slim blank black digital lock on the door. No people.
 
 **난간**
 
-> Landscape 4:3 photo, natural documentary look, 35mm lens, true-to-life colors, soft daylight mixed with a little warm lamp light, deep-teal steel as the recurring color, deep focus on the metalwork. No readable text, letters, numbers, logos or watermarks. A sunny low balcony with a new dark steel railing of even vertical bars and a flat top rail, shot along the railing so the bars make a rhythm, trees and low houses behind. No people.
+> Portrait 4:5 photograph. Architecture magazine photography, medium format, natural light only, restrained palette of deep petrol green, warm grey, pale stone and brushed steel, rich soft shadows, one low warm light source, fine real material texture, very quiet composition with generous empty space, expensive and understated. No readable text, letters, numbers, logos or watermarks. All six photographs of this series look like one campaign shot on one day in one building. A slim dark steel railing with even vertical bars on a terrace, late sun throwing long regular shadows of the bars across a pale plaster wall and floor. No people.
 
 **철제 계단**
 
-> Landscape 4:3 photo, natural documentary look, 35mm lens, true-to-life colors, soft daylight mixed with a little warm lamp light, deep-teal steel as the recurring color, deep focus on the metalwork. No readable text, letters, numbers, logos or watermarks. A new interior steel staircase in a small building seen from below at an angle: folded steel treads with wood tops, slim dark-teal stringer, plain vertical bar handrail, soft light from a window. No people.
+> Portrait 4:5 photograph. Architecture magazine photography, medium format, natural light only, restrained palette of deep petrol green, warm grey, pale stone and brushed steel, rich soft shadows, one low warm light source, fine real material texture, very quiet composition with generous empty space, expensive and understated. No readable text, letters, numbers, logos or watermarks. All six photographs of this series look like one campaign shot on one day in one building. A minimal folded-steel staircase with a thin handrail rising along a pale plaster wall, one shaft of warm light crossing the treads, deep soft shadow below. No people.
 
 **금속 창호**
 
-> Landscape 4:3 photo, natural documentary look, 35mm lens, true-to-life colors, soft daylight mixed with a little warm lamp light, deep-teal steel as the recurring color, deep focus on the metalwork. No readable text, letters, numbers, logos or watermarks. Slim black steel-framed glass partition and door in a small cafe that is still empty, sunlight throwing the grid shadow on the pale floor. No people.
+> Portrait 4:5 photograph. Architecture magazine photography, medium format, natural light only, restrained palette of deep petrol green, warm grey, pale stone and brushed steel, rich soft shadows, one low warm light source, fine real material texture, very quiet composition with generous empty space, expensive and understated. No readable text, letters, numbers, logos or watermarks. All six photographs of this series look like one campaign shot on one day in one building. A tall slim black steel-framed glass partition and door in an empty calm room, low sun casting the grid as a long soft shadow over a pale stone floor. No people.
 
 **문 수리**
 
-> Landscape 4:3 photo, natural documentary look, 35mm lens, true-to-life colors, soft daylight mixed with a little warm lamp light, deep-teal steel as the recurring color, deep focus on the metalwork. No readable text, letters, numbers, logos or watermarks. Close-up of One adult Korean metalworker in a plain dark-teal work jacket, charcoal trousers and leather work gloves, face turned away or hidden, natural correct hands, correct tools. on a small step ladder adjusting the screws of a silver overhead door closer on a deep-teal steel door with a screwdriver.
+> Portrait 4:5 photograph. Architecture magazine photography, medium format, natural light only, restrained palette of deep petrol green, warm grey, pale stone and brushed steel, rich soft shadows, one low warm light source, fine real material texture, very quiet composition with generous empty space, expensive and understated. No readable text, letters, numbers, logos or watermarks. All six photographs of this series look like one campaign shot on one day in one building. Close view of the edge of a petrol green steel door with a finely machined brushed steel hinge; the gloved hand of one adult craftsman holds a screwdriver to one screw, face out of frame, natural correct fingers, a soft warm rim of light through the gap of the door.
+
+**맨 아래 연락처**
+
+> Wide landscape 16:9 photograph. Architecture magazine photography, medium format, natural light only, restrained palette of deep petrol green, warm grey, pale stone and brushed steel, rich soft shadows, one low warm light source, fine real material texture, very quiet composition with generous empty space, expensive and understated. No readable text, letters, numbers, logos or watermarks. A completely dark empty room; in the right third one tall door stands slightly open and a single narrow blade of warm light comes through the gap, runs diagonally over the dark stone floor toward the lower left and climbs softly up the wall. Two thirds of the frame stay almost black and empty. No people.

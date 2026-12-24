@@ -1,5 +1,4 @@
 import { expect, it } from 'vitest'
-import { sampleData } from '@/lib/sample-site'
 import {
   doorLine,
   doorOptionsSchema,
@@ -7,10 +6,31 @@ import {
   doorSpecSchema,
   leafParts,
   lookOf,
+  type DoorOptions,
   type DoorSpec,
 } from '@/lib/site'
 
-const { door: options } = sampleData.content
+const image = { url: '/x.webp', width: 10, height: 10 }
+// 견본을 업체에 맞게 바꿔도 이 검사는 그대로 돈다.
+const options: DoorOptions = {
+  note: '어림 그림이에요.',
+  colors: [{ id: 'teal', name: '청록', hex: '#173f44', shown: true }],
+  handles: [
+    { id: 'lever', name: '레버', image, width: 185, height: 168, shown: true },
+    { id: 'pull', name: '긴 손잡이', image, width: 120, height: 850, shown: true },
+    { id: 'bar', name: '밀대', image, width: 720, height: 104, shown: true },
+  ],
+  windows: [
+    { id: 'small', name: '작은 창', width: 260, height: 440, top: 330, shown: true },
+    { id: 'slim', name: '긴 창', width: 130, height: 1250, top: 330, shown: true },
+    { id: 'wide', name: '넓은 창', width: 560, height: 900, top: 250, shown: true },
+  ],
+  sizes: { single: { width: 1000, height: 2100 }, double: { width: 1800, height: 2100 } },
+  start: {
+    leaves: 1, hinge: 'left', swing: 'pull', color: 'teal', handle: 'lever', window: 'small',
+    size: { width: 1000, height: 2100 }, count: 1,
+  },
+}
 const look = (change: Partial<DoorSpec> = {}) => lookOf({ ...options.start, ...change }, options)!
 
 it('고른 문을 사람이 읽는 말로 바꾼다', () => {

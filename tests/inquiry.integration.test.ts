@@ -25,9 +25,12 @@ import { site as adminSite } from '@/services/admin/api/site'
 import { work as adminWork } from '@/services/admin/api/work'
 import { sampleData } from '@/lib/sample-site'
 
+// 견본을 업체에 맞게 바꿔도 돌도록 색과 일의 이름은 견본에서 고른다.
+const color = sampleData.content.door.colors.at(-1)!
+const kind = sampleData.content.services[0].title
 const input: InquiryInput = {
-  kind: '방화문',
-  door: { ...sampleData.content.door.start, color: 'brick', size: { width: 950, height: 2050 }, count: 4 },
+  kind,
+  door: { ...sampleData.content.door.start, leaves: 1, color: color.id, size: { width: 950, height: 2050 }, count: 4 },
   note: '2층 문이 안 닫혀요.',
   area: '서울 마포구',
   wantedDate: '2027-01-05',
@@ -65,8 +68,8 @@ it('문의가 사진과 함께 관리자에 들어오고, 상태를 바꾸고, �
   expect(listed.items[0]).toMatchObject({
     id,
     phone: '010-0000-0000',
-    kind: '방화문',
-    door: { color: { name: '벽돌색' }, width: 950, height: 2050, measured: true, count: 4 },
+    kind,
+    door: { color: { name: color.name }, width: 950, height: 2050, measured: true, count: 4 },
     note: '2층 문이 안 닫혀요.',
     dateLabel: '1월 5일 (화)',
     status: 'new',
@@ -109,9 +112,9 @@ it('동의가 없거나 고를 수 없는 답이면 받지 않는다', async () 
 })
 
 it('문을 고르지 않은 문의도 받는다', async () => {
-  await inquiry.create({ ...input, kind: '난간', door: null, note: '', wantedDate: null }, [])
+  await inquiry.create({ ...input, kind, door: null, note: '', wantedDate: null }, [])
   const [item] = (await adminInquiry.findAll({ status: null }, page)).items
-  expect(item).toMatchObject({ kind: '난간', door: null, note: '', dateLabel: '아직 안 정했어요' })
+  expect(item).toMatchObject({ kind, door: null, note: '', dateLabel: '아직 안 정했어요' })
 })
 
 it('없는 선택지와 일은 받지 않고, 관리자가 선택지를 고쳐도 지난 문의의 문은 그대로다', async () => {
@@ -126,7 +129,7 @@ it('없는 선택지와 일은 받지 않고, 관리자가 선택지를 고쳐�
     door: { ...door, colors: door.colors.map((color) => ({ ...color, name: '바뀐 색', hex: '#ffffff' })) },
   })
   const saved = (await inquiryRepository.findById(id))!
-  expect(saved.door).toMatchObject({ color: { name: '벽돌색', hex: '#8f412d' } })
+  expect(saved.door).toMatchObject({ color: { name: color.name, hex: color.hex } })
 })
 
 it('한 번호로 이어서 보내는 장난 문의를 막는다', async () => {
@@ -154,9 +157,9 @@ it('로그인하지 않으면 관리자 API가 모두 막힌다', async () => {
     () => adminInquiry.setStatus(id, 'done'),
     () => adminInquiry.remove(id),
     () => adminWork.findAll(page),
-    () => adminWork.find('stairwell'),
+    () => adminWork.find(sampleData.works[0].id),
     () => adminWork.save(null, workInput),
-    () => adminWork.remove('stairwell'),
+    () => adminWork.remove(sampleData.works[0].id),
     () => adminSite.find(),
     () => adminSite.save(sampleData.content),
     () => media.prepare('image/webp'),

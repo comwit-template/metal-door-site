@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { siteCopy } from '@/lib/site'
-import { useContent } from '@/services/app/_components'
+import { SectionTitle, useContent } from '@/services/app/_components'
 import styles from './home.module.css'
 
 /** 문짝처럼 나란히 선 사진. 가리킨 문이 넓게 열린다. */
@@ -12,7 +12,7 @@ export function Services() {
   const [active, setActive] = useState(0)
   return (
     <section className={styles.services}>
-      <h2 className="type-title">{siteCopy.nav.services}</h2>
+      <SectionTitle en={siteCopy.titles.services} ko={siteCopy.nav.services} />
       <ul>
         {services.map(({ title, image }, index) => (
           <li key={title} data-active={index === active}>

@@ -13,9 +13,9 @@ export function SwingIcon({ leaves, hinge, swing }: Pick<DoorSpec, 'leaves' | 'h
   const [left, right] = leaves === 2 ? [6, 42] : [11, 37]
   return (
     <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" aria-hidden="true">
-      <path d={`M0 ${wall}H${left}M${right} ${wall}H48`} strokeWidth="5" />
+      <path d={`M0 ${wall}H${left}M${right} ${wall}H48`} strokeWidth="4" />
       <path
-        strokeWidth="1.8"
+        strokeWidth="1.3"
         d={
           leaves === 2
             ? leaf(left, 24) + leaf(right, 24)
@@ -31,7 +31,7 @@ export function SwingIcon({ leaves, hinge, swing }: Pick<DoorSpec, 'leaves' | 'h
 /** 정면에서 본 문짝. */
 export function LeafIcon({ leaves }: { leaves: 1 | 2 }) {
   return (
-    <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+    <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
       {leaves === 2 ? <path d="M9 39V2h30v37M24 2v37M20.5 20v3M27.5 20v3" /> : <path d="M15 39V2h18v37M29 20v3" />}
     </svg>
   )
@@ -40,7 +40,7 @@ export function LeafIcon({ leaves }: { leaves: 1 | 2 }) {
 /** 유리창이 난 문짝. */
 export function PaneIcon({ pane }: { pane: { width: number; height: number; top: number } | null }) {
   return (
-    <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+    <svg viewBox="0 0 48 40" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
       <path d="M15 39V2h18v37" />
       {pane ? (
         <rect

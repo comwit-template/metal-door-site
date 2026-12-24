@@ -2,7 +2,7 @@
 
 import { siteCopy } from '@/lib/site'
 import { sampleSite } from '@/lib/site-mode'
-import { useContent } from '@/services/app/_components'
+import { SectionTitle, useContent } from '@/services/app/_components'
 import styles from './home.module.css'
 
 /** 업체가 받은 서류의 자리. 실제 홈페이지에서는 넣은 것이 있을 때만 나온다. */
@@ -12,7 +12,7 @@ export function Papers() {
   return (
     <section className={styles.papers}>
       <div>
-        <h2 className="type-title">{papers.title}</h2>
+        <SectionTitle en={siteCopy.titles.papers} ko={papers.title} />
         <p className="type-body">{papers.body}</p>
       </div>
       <ul>

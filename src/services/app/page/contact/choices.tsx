@@ -3,7 +3,7 @@
 import { Button } from '@/lib/components/ui/button'
 
 export const choice =
-  'min-h-12 rounded-[4px] bg-white px-[1.05em] text-[17px] font-bold shadow-[inset_0_0_0_1.5px_#0a2c3247] hover:shadow-[inset_0_0_0_2px_var(--ink)] aria-pressed:bg-field aria-pressed:text-white aria-pressed:shadow-none'
+  'min-h-12 px-[1.15em] text-[16px] font-medium shadow-[inset_0_0_0_1px_#0b1f2240] hover:shadow-[inset_0_0_0_1px_var(--ink)] aria-pressed:bg-ink aria-pressed:text-white'
 
 /** 하나만 고르는 큰 단추들. */
 export function Choices({

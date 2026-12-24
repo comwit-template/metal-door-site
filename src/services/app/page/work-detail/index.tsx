@@ -31,7 +31,7 @@ export default function WorkDetail() {
           <ArrowLeftIcon />
           {siteCopy.nav.works}
         </Link>
-        <h1 className="type-title">{item.title}</h1>
+        <h1>{item.title}</h1>
         <p>{workLine(item)}</p>
       </header>
       <div className={site.floor}>
@@ -40,7 +40,7 @@ export default function WorkDetail() {
         </div>
         <section className={styles.body}>
           <div>
-            <p className="text-[clamp(19px,1.6vw,26px)] leading-[1.65] font-semibold">
+            <p className="text-[clamp(17px,1.35vw,21px)] leading-[1.8]">
               {item.summary}
             </p>
             <dl className={styles.facts}>
@@ -117,11 +117,11 @@ export function WorkDetailSkeleton() {
   return (
     <div aria-hidden="true">
       <div className={styles.head}>
-        <div className="mt-11 h-[clamp(38px,4.5vw,78px)] w-3/5 rounded-[3px] bg-white/15" />
-        <div className="mt-4 h-6 w-2/5 rounded-[3px] bg-white/15" />
+        <div className="mt-11 h-[clamp(38px,4.5vw,78px)] w-3/5 rounded-[3px] bg-ink/10" />
+        <div className="mt-4 h-6 w-2/5 rounded-[3px] bg-ink/10" />
       </div>
       <div className={site.floor}>
-        <div className={`${styles.photo} aspect-[4/3] rounded-[4px] bg-ink/10`} />
+        <div className={`${styles.photo} aspect-[4/3] bg-ink/10`} />
       </div>
     </div>
   )

@@ -5,7 +5,7 @@ import { ArrowRightIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { DoorControls } from '@/lib/components/door'
 import { siteCopy } from '@/lib/site'
-import { DoorStage, slitButton, useDoor } from '@/services/app/_components'
+import { DoorStage, SectionTitle, slitButton, useDoor } from '@/services/app/_components'
 import styles from './home.module.css'
 
 /** 문 골라 보기. 고른 문은 문의까지 따라간다. */
@@ -14,7 +14,7 @@ export function Picker() {
   return (
     <section id="door" className={styles.picker}>
       <div>
-        <h2 className="type-title">{siteCopy.nav.door}</h2>
+        <SectionTitle en={siteCopy.titles.door} ko={siteCopy.nav.door} />
         <DoorStage look={look} className={styles.stage} />
         <p>{options.note}</p>
       </div>

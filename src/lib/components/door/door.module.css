@@ -111,7 +111,7 @@
 /* 열리면 안쪽 빛이 문짝에 닿는다. 당겨서 여는 문은 반대로 그늘진다. */
 .shade {
   position: absolute;
-  background: linear-gradient(90deg, #00000052, #0000 46%, #ffc87a38);
+  background: linear-gradient(90deg, #00000052, #0000 46%, #ffd9a02e);
   inset: 0;
   opacity: 0;
   transition: opacity 0.9s;
@@ -203,7 +203,7 @@
   position: absolute;
   color: var(--dim, #fff);
   font-size: clamp(13px, 1vw, 16px);
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   transition: opacity 0.3s;
 }
@@ -215,8 +215,8 @@
   display: grid;
   height: 12px;
   border: solid currentColor;
-  border-width: 0 1.5px;
-  background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 1.5px no-repeat;
+  border-width: 0 1px;
+  background: linear-gradient(currentColor, currentColor) 50% 50% / 100% 1px no-repeat;
   bottom: calc(100% + 12px);
   inset-inline: 0;
 }
@@ -229,8 +229,8 @@
 .tall {
   width: 12px;
   border: solid currentColor;
-  border-width: 1.5px 0;
-  background: linear-gradient(currentColor, currentColor) 50% 50% / 1.5px 100% no-repeat;
+  border-width: 1px 0;
+  background: linear-gradient(currentColor, currentColor) 50% 50% / 1px 100% no-repeat;
   inset-block: 0;
   right: calc(100% + 12px);
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { ArrowUpIcon, PhoneIcon } from '@comwit/ui/icons'
+import { ArrowUpIcon } from '@comwit/ui/icons'
 import { sampleSite } from '@/lib/site-mode'
 import { Brand, useContent } from '@/services/app/_components'
 import styles from '@/services/app/_components/site.module.css'
@@ -14,12 +14,24 @@ export function Footer() {
       {/* 견적 문의 화면에는 전화번호가 이미 크게 있다. */}
       {pathname === '/contact' ? null : (
         <div className={styles.call}>
-          <h2 className="type-heading">{contact.title}</h2>
-          <a href={`tel:${company.phone}`}>
-            <PhoneIcon />
-            {company.phone}
-          </a>
-          <p className="type-body">{contact.body}</p>
+          <img
+            src={contact.image.url}
+            alt=""
+            width={contact.image.width}
+            height={contact.image.height}
+            loading="lazy"
+          />
+          <h2>{contact.title}</h2>
+          <a href={`tel:${company.phone}`}>{company.phone}</a>
+          <p>
+            {contact.body}
+            {company.hours ? (
+              <>
+                <br />
+                {company.hours}
+              </>
+            ) : null}
+          </p>
         </div>
       )}
       <div className={styles.footer}>
@@ -33,6 +45,7 @@ export function Footer() {
           <span>대표 {company.owner}</span>
           <span>사업자등록번호 {company.businessNumber}</span>
           <span>{company.address}</span>
+          {company.hours ? <span>{company.hours}</span> : null}
           {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : null}
         </address>
         {sampleSite ? (

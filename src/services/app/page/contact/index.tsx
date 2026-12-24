@@ -1,9 +1,8 @@
 'use client'
 
-import { PhoneIcon } from '@comwit/ui/icons'
 import { Door } from '@/lib/components/door'
 import { lookOf, siteCopy } from '@/lib/site'
-import { DoorStage, useContent, useDoor } from '@/services/app/_components'
+import { DoorStage, SectionTitle, useContent, useDoor } from '@/services/app/_components'
 import { useInquiry } from '@/services/app/state/inquiry'
 import { ContactForm } from './contact-form'
 import { ContactSent } from './contact-sent'
@@ -19,7 +18,7 @@ export default function ContactPage() {
   return (
     <div className={styles.page}>
       <header>
-        <h1 className="type-hero">{siteCopy.nav.contact}</h1>
+        <SectionTitle as="h1" en={siteCopy.titles.contact} ko={siteCopy.nav.contact} />
         <div className={styles.side}>
           {shown ? (
             <DoorStage look={shown} />
@@ -30,7 +29,6 @@ export default function ContactPage() {
           )}
         </div>
         <a href={`tel:${company.phone}`}>
-          <PhoneIcon />
           {company.phone}
         </a>
       </header>

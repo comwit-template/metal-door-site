@@ -5,20 +5,20 @@
 /* 업종의 색. 다른 업종으로 만들 때 여기 색부터 바꾼다. 컴포넌트는 고치지 않아도 된다. */
 :root {
   /* 누르는 것. 짙은 청록 철문의 색이다. */
-  --brand: #0f4f57;
+  --brand: #173f44;
   --brand-foreground: #ffffff;
-  --brand-strong: #0a3c43;
-  --brand-ink: #0a2c32;
-  --brand-surface: #dfeceb;
+  --brand-strong: #0f3034;
+  --brand-ink: #0b1f22;
+  --brand-surface: #e4eae8;
 
-  /* 철문, 글씨와 어두운 바탕, 밝은 바탕, 어두운 바탕 위의 옅은 글씨, 문틈의 따뜻한 빛 */
-  --field: #0f4f57;
-  --field-soft: #cfdedd;
-  --ink: #0a2c32;
-  --paper: #eef2f1;
-  --mist: #a7c3c5;
-  --light: #ffcf86;
-  --ring: #0f4f57;
+  /* 철문, 글씨와 어두운 바탕, 밝은 바탕, 어두운 바탕 위의 옅은 글씨, 문틈의 빛 */
+  --field: #173f44;
+  --field-soft: #d5dcd9;
+  --ink: #0b1f22;
+  --paper: #f5f4f0;
+  --mist: #9db0b0;
+  --light: #f1dcb4;
+  --ring: #173f44;
   /* 달력과 시트는 단추가 많은 양식 위에 뜬다. 뒤가 비치지 않게 한다. */
   --glass-panel-opacity: 0.96;
   --glass-dense-opacity: 0.94;
@@ -31,36 +31,37 @@
   --color-paper: var(--paper);
   --color-mist: var(--mist);
   --color-light: var(--light);
-  --font-head: 'Gothic A1', var(--font-pretendard), sans-serif;
+  --font-head: 'Marcellus', var(--font-pretendard), sans-serif;
 }
 
-/* 제목은 획이 곧고 두꺼운 글꼴 하나로만 쓴다. 굵기는 800과 900만 싣는다. */
+/* 영어 제목은 Marcellus, 한글은 Pretendard. 굵기로 강조하지 않고 크기와 여백으로 나눈다. */
 @utility type-hero {
   font-family: var(--font-head);
-  font-size: clamp(44px, 6.2vw, 104px);
-  font-weight: 900;
-  line-height: 1.14;
-  letter-spacing: -0.06em;
+  font-size: clamp(52px, 7.4vw, 128px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
 @utility type-title {
   font-family: var(--font-head);
-  font-size: clamp(30px, 3.3vw, 56px);
-  font-weight: 900;
-  line-height: 1.22;
-  letter-spacing: -0.055em;
+  font-size: clamp(38px, 4.4vw, 76px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
 }
 @utility type-heading {
   font-family: var(--font-head);
-  font-size: clamp(20px, 1.7vw, 29px);
-  font-weight: 800;
-  line-height: 1.32;
-  letter-spacing: -0.05em;
+  font-size: clamp(19px, 1.5vw, 25px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.035em;
 }
 @utility type-body {
-  font-size: clamp(17px, 1.25vw, 21px);
-  font-weight: 500;
-  line-height: 1.68;
-  letter-spacing: -0.025em;
+  font-family: var(--font-pretendard), sans-serif;
+  font-size: clamp(16px, 1.08vw, 18px);
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: -0.02em;
 }
 
 @layer base {

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite'
 import { expect, userEvent, within } from 'storybook/test'
+import { sampleData } from '../../../src/lib/sample-site'
 import Page from '../../../src/services/app/page/contact'
 import { inquiry } from '../../mocks/api/app-inquiry'
 
@@ -27,8 +28,8 @@ export const WithDoor: Story = {
   name: '문을 담은 뒤',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(await canvas.findByRole('button', { name: '금속 창호' }))
+    await userEvent.click(await canvas.findByRole('button', { name: sampleData.content.services[0].title }))
     await userEvent.click(canvas.getByRole('button', { name: '문 골라서 담기' }))
-    await expect((await canvas.findAllByRole('img', { name: /두 짝.*먹색/ }))[0]).toBeInTheDocument()
+    await expect((await canvas.findAllByRole('img', { name: /^문 그림/ }))[0]).toBeInTheDocument()
   },
 }

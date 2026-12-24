@@ -35,7 +35,7 @@ export function ContactSent({
   ].filter(([, value]) => value)
   return (
     <div className="max-w-[820px]">
-      <h2 ref={title} tabIndex={-1} className="type-title outline-none">
+      <h2 ref={title} tabIndex={-1} className="text-[clamp(26px,2.6vw,40px)] font-medium outline-none">
         {sampleSite ? '이렇게 접수돼요.' : '문의를 받았어요.'}
       </h2>
       <p className="type-body mt-[0.8em]">
@@ -44,7 +44,7 @@ export function ContactSent({
           : '적어 주신 번호로 연락드릴게요.'}
       </p>
       {sent.failedPhotos ? (
-        <p role="alert" className="mt-3 text-[17px] font-bold text-destructive-strong">
+        <p role="alert" className="mt-3 text-[16px] font-medium text-destructive-strong">
           사진 {sent.failedPhotos}장은 올리지 못했어요. 통화할 때 알려 주세요.
         </p>
       ) : null}
@@ -53,11 +53,11 @@ export function ContactSent({
           <Door look={look} />
         </div>
       ) : null}
-      <dl className="mt-9 border-t-2 border-ink text-[18px]">
+      <dl className="mt-9 border-t border-ink text-[16px]">
         {rows.map(([label, value]) => (
           <div key={label} className="flex justify-between gap-6 border-b border-ink/15 py-3">
             <dt className="shrink-0 text-ink/75">{label}</dt>
-            <dd className="text-right font-extrabold">{value}</dd>
+            <dd className="text-right font-medium">{value}</dd>
           </div>
         ))}
       </dl>

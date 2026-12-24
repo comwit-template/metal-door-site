@@ -17,7 +17,7 @@ importers:
       '@comwit/ui':
         specifier: 0.12.2
         version: 0.12.2(6d81ffff785281af65cdd7777febfbd1)
-      '@fontsource/gothic-a1':
+      '@fontsource/marcellus':
         specifier: ^5.3.1
         version: 5.3.1
       '@gsap/react':
@@ -953,8 +953,8 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
-  '@fontsource/gothic-a1@5.3.1':
-    resolution: {integrity: sha512-Yy4NpNrmFeeR/AcT05rSOfOkNM8UIVb6v9OJIRt+F4RXiNL4q7snEhsQL77f9ygwVFuwyif1rVq2tl3CjtfAYg==}
+  '@fontsource/marcellus@5.3.1':
+    resolution: {integrity: sha512-Fb/9aP5tbrWsHyv7NtNsxFsISNGzYqDREtQgB3OXTT//gtr6tZoNl9+PD0keraTcuQfClmKYypz56MDn3PZMTg==}
 
   '@gsap/react@2.1.2':
     resolution: {integrity: sha512-JqliybO1837UcgH2hVOM4VO+38APk3ECNrsuSM4MuXp+rbf+/2IG2K1YJiqfTcXQHH7XlA0m3ykniFYstfq0Iw==}
@@ -4963,7 +4963,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
-  '@fontsource/gothic-a1@5.3.1': {}
+  '@fontsource/marcellus@5.3.1': {}
 
   '@gsap/react@2.1.2(gsap@3.15.0)(react@19.2.4)':
     dependencies:

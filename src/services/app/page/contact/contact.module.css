@@ -2,7 +2,7 @@
 .page {
   display: grid;
   min-height: calc(100svh - var(--bar));
-  grid-template-columns: 1fr 1.35fr;
+  grid-template-columns: 1fr 1.3fr;
 }
 .page > header {
   position: sticky;
@@ -10,35 +10,23 @@
   display: grid;
   height: calc(100svh - var(--bar));
   align-self: start;
-  background: var(--field);
+  background: var(--ink);
   color: #fff;
   gap: 22px;
   grid-template-rows: auto minmax(0, 1fr) auto;
   padding: 2.4vw 3vw 28px var(--gutter);
-}
-.page > header h1 {
-  font-size: clamp(46px, 5.4vw, 92px);
 }
 .side > div {
   height: 100%;
 }
 /* 문을 고르기 전에는 열린 문에서 빛이 나온다. */
 .ajar {
-  background: radial-gradient(closest-side, #ffc46e73, transparent);
+  background: radial-gradient(closest-side, #ffdca038, transparent);
 }
 .page > header > a {
-  display: inline-flex;
   width: fit-content;
-  align-items: center;
-  color: var(--light);
-  font-size: clamp(24px, 2.1vw, 34px);
-  font-weight: 850;
-  gap: 0.35em;
-}
-.page > header > a svg {
-  width: 0.85em;
-  height: 0.85em;
-  fill: currentColor;
+  font-size: clamp(22px, 1.8vw, 28px);
+  font-weight: 300;
 }
 .paper {
   padding: max(40px, 4vw) var(--gutter) max(56px, 5vw) 4.4vw;
@@ -55,7 +43,7 @@
     position: static;
     display: block;
     height: auto;
-    padding: 18px var(--gutter) 20px;
+    padding: 26px var(--gutter) 24px;
   }
   .side,
   .page > header > a {
@@ -73,4 +61,8 @@
     box-shadow: 0 0 0 8px var(--paper);
     margin-bottom: 18px;
   }
+}
+/* 옆 칸이 좁아 영어 제목을 한 단계 줄인다. */
+.page > header h1 span:first-child {
+  font-size: clamp(46px, 4.8vw, 84px);
 }

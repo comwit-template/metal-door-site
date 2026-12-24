@@ -1,7 +1,6 @@
 import type { Preview } from '@storybook/nextjs-vite'
 import { RootLayoutClient } from '../src/lib/layout/client'
-import '@fontsource/gothic-a1/800.css'
-import '@fontsource/gothic-a1/900.css'
+import '@fontsource/marcellus/400.css'
 import '../src/app/globals.css'
 import './preview.css'
 import { withPageShell } from './stories/shell'

@@ -6,9 +6,9 @@
  */
 export const siteConfig = {
   /** Site/service name used by the title template, siteName, and JSON-LD. */
-  name: "여닫이금속",
+  name: "HALFLIGHT",
   /** Default title. */
-  title: "여닫이금속 | 방화문 · 현관문 · 난간 · 계단",
+  title: "HALFLIGHT | 방화문 · 현관문 · 난간 · 계단",
   /** Default description for search results and OG. */
   description:
     "서울, 경기, 인천 방화문과 철제 현관문, 난간, 계단, 금속 창호 제작과 문 수리. 색과 손잡이, 크기를 눌러서 골라 보고 그 문 그대로 문의하세요.",

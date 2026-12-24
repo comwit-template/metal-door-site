@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import localFont from "next/font/local";
-// 제목 글꼴. 글자 묶음마다 파일이 나뉘어 있어 화면에 나온 글자만 받는다.
-import "@fontsource/gothic-a1/800.css";
-import "@fontsource/gothic-a1/900.css";
+// 영어 제목 글꼴. 한글은 Pretendard 로 나온다.
+import "@fontsource/marcellus/400.css";
 import "./globals.css";
 // Let Client Component SSR .suspend() queryFn execute Server Functions in the same request scope.
 import "@/lib/server-action/ssr-bridge";
@@ -28,7 +27,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0a2c32",
+  themeColor: "#0b1f22",
 };
 
 export const metadata: Metadata = rootMetadata(config.SITE_URL);

@@ -5,7 +5,7 @@ import { ArrowRightIcon } from '@comwit/ui/icons'
 import { Button } from '@/lib/components/ui/button'
 import { Door } from '@/lib/components/door'
 import { doorLine, lookOf, siteCopy } from '@/lib/site'
-import { PageTitle, slitButton, useContent, useDoor } from '@/services/app/_components'
+import { SectionTitle, slitButton, useContent, useDoor } from '@/services/app/_components'
 import site from '@/services/app/_components/site.module.css'
 import styles from './services.module.css'
 
@@ -15,9 +15,14 @@ export default function ServicesPage() {
   const router = useRouter()
   return (
     <>
-      <PageTitle>{siteCopy.nav.services}</PageTitle>
+      <SectionTitle
+        as="h1"
+        en={siteCopy.titles.services}
+        ko={siteCopy.nav.services}
+        className={site.title}
+      />
       <div className={site.floor}>
-        {services.map(({ title, body, door, image }, index) => {
+        {services.map(({ title, body, price, door, image }, index) => {
           const look = door && lookOf(door, options)
           return (
             <section key={title} id={`s${index + 1}`} className={styles.row}>
@@ -29,8 +34,9 @@ export default function ServicesPage() {
                 loading={index ? 'lazy' : 'eager'}
               />
               <div>
-                <h2 className="type-title">{title}</h2>
-                <p className="type-body mt-[0.8em]">{body}</p>
+                <h2>{title}</h2>
+                <p className="type-body mt-[1em]">{body}</p>
+                {price ? <p className="mt-3 text-[16px] font-medium">{price}</p> : null}
                 {door && look ? (
                   <div className={styles.door}>
                     <div>
@@ -41,7 +47,7 @@ export default function ServicesPage() {
                       <Button
                         variant="plain"
                         size="none"
-                        className={slitButton()}
+                        className={slitButton({ tone: 'paper' })}
                         onClick={() => {
                           actions.put(door)
                           router.push('/#door')
