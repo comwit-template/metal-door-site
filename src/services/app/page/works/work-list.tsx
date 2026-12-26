@@ -14,7 +14,7 @@ export function WorkList() {
     actions: state.actions,
   }))
   const { items, page, totalPages } = work.list.data
-  if (!items.length) return <p className="type-heading py-[6vw]">곧 기록을 올릴게요.</p>
+  if (!items.length) return <p className="type-heading py-[6vw]">아직 공개한 시공 사례가 없습니다.</p>
   return (
     <>
       <div className={grid} aria-busy={work.list.isFetching}>

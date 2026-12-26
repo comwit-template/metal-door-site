@@ -29,7 +29,7 @@ export function Hero() {
       </picture>
       <i className={styles.halo} />
       <i className={styles.spill} />
-      <h1 aria-label={`${company.name}. ${hero.intro}`}>
+      <h1 aria-label={company.name}>
         {hero.headline.map((words, index) => (
           <span key={index} aria-hidden="true">
             {words}
@@ -48,10 +48,13 @@ export function Hero() {
           }}
         />
       </div>
-      <p className={styles.intro}>
-        {hero.intro}
+      <div className={styles.intro}>
         <span>{company.area}</span>
-      </p>
+        <p>{hero.intro}</p>
+        <Link href="/contact" className={slitButton({ tone: 'light' })}>
+          견적 문의하기
+        </Link>
+      </div>
       <div className={styles.go}>
         <Link href="/#door" className={slitButton({ tone: 'line' })}>
           {siteCopy.nav.door}

@@ -36,7 +36,7 @@ export function PhotoPicker({
           <Button
             variant="plain"
             size="none"
-            aria-label={`사진 ${index + 1} 빼기`}
+            aria-label={`사진 ${index + 1} 삭제`}
             className="absolute top-1 right-1 size-10 rounded-none bg-ink text-white"
             onClick={() => onChange(photos.filter((item) => item !== photo))}
           >
@@ -52,7 +52,7 @@ export function PhotoPicker({
           onClick={() => input.current?.click()}
         >
           <CameraIcon className="size-7" />
-          사진 넣기
+          사진 첨부
         </Button>
       ) : null}
       <Input

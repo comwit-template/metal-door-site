@@ -22,7 +22,7 @@ export function DoorStage({ look, className }: { look: DoorLook; className?: str
   return (
     <div className={cn(styles.stage, className)}>
       <div>
-        <Door look={look} open={open} room={hero.room.thumb ?? hero.room.url} scaled dims />
+        <Door look={look} open={open} room={hero.room.thumb ?? hero.room.url} scaled dims={look.measured} />
       </div>
       <Button
         variant="plain"

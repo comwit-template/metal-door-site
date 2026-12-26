@@ -11,7 +11,7 @@ export const siteConfig = {
   title: "INWARD | 방화문 · 현관문 · 난간 · 계단",
   /** Default description for search results and OG. */
   description:
-    "서울, 경기, 인천 방화문과 철제 현관문, 난간, 계단, 금속 창호 제작과 문 수리. 색과 손잡이, 크기를 눌러서 골라 보고 그 문 그대로 문의하세요.",
+    "서울·경기·인천에서 방화문, 철제 현관문, 난간, 철제 계단, 금속 창호를 시공하고 문을 수리합니다. 문이 열리는 방향과 손잡이를 미리 보고 치수 없이도 견적을 문의할 수 있습니다.",
   /** OG image path: public/og.png (recommended: 1200×630). */
   ogImage: "/og.png",
   /** Content language/region (e.g. ko_KR, en_US). */

@@ -49,10 +49,11 @@ export const sendActions = action<InquiryActions>(({ state }) => {
         }
         // 보낸 문이 다음 문의에 섞이지 않게 비운다.
         this.door.spec = null
+        this.door.kind = ''
         keepDoor(null)
       } catch (error) {
         this.model.error =
-          error instanceof Error ? error.message : '문의를 보내지 못했어요. 다시 눌러 주세요.'
+          error instanceof Error ? error.message : '문의를 전송하지 못했습니다. 다시 시도해 주세요.'
       } finally {
         this.model.isSending = false
       }

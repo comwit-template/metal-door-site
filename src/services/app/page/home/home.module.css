@@ -92,14 +92,14 @@
   display: contents;
   color: #56706f;
   font-family: var(--font-head);
-  font-size: min(12.6vw, var(--tall) * 0.29);
+  font-size: min(12.6vw, var(--tall) * 0.25);
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1;
 }
 .hero h1 span {
   grid-row: 1;
-  margin-top: calc(var(--tall) * 0.19);
+  margin-top: calc(var(--tall) * 0.16);
   white-space: nowrap;
 }
 .hero h1 span:first-child {
@@ -136,15 +136,21 @@
 }
 .intro {
   position: absolute;
-  bottom: calc(var(--ground) / 2);
-  font-size: clamp(15px, 1.08vw, 17px);
+  bottom: calc(var(--ground) * 0.5 - 24px);
   left: var(--gutter);
-  line-height: 1.7;
-  transform: translateY(50%);
+  width: min(30vw, 19em);
+  font-size: clamp(17px, 1.55vw, 26px);
+  line-height: 1.55;
+  text-wrap: balance;
 }
 .intro span {
   display: block;
-  opacity: 0.6;
+  color: var(--light);
+  font-size: 0.85em;
+  margin-bottom: 0.35em;
+}
+.intro a {
+  margin-top: 1em;
 }
 .go {
   position: absolute;
@@ -208,7 +214,7 @@
 
 /* 만드는 것 */
 .services {
-  padding: 0 var(--gutter) var(--air);
+  padding: var(--air) var(--gutter) 0;
 }
 .services ul {
   display: flex;
@@ -366,8 +372,8 @@
   .hero {
     --tall: max(500px, 100svh - var(--bar) - var(--dock));
     --ground: calc(var(--tall) * 0.18);
-    --big: min(24.5vw, 13svh);
-    --high: calc(var(--tall) * 0.79 - 1.95 * var(--big));
+    --big: min(18vw, 9svh);
+    --high: calc(var(--tall) * 0.82 - var(--big) - 133px);
     --wide: min(70vw, var(--high) * var(--ratio));
     grid-template-columns: 100%;
   }
@@ -375,16 +381,11 @@
     position: absolute;
     display: block;
     font-size: var(--big);
-    inset: 0.16em 20px auto;
-    line-height: 0.95;
+    inset: 18px 20px auto;
+    text-align: center;
   }
   .hero h1 span:nth-child(n) {
-    display: block;
-    justify-self: auto;
     margin: 0;
-  }
-  .hero h1 span:last-child {
-    text-align: right;
   }
   .doorway {
     width: var(--wide);
@@ -392,16 +393,22 @@
     justify-self: center;
   }
   .intro {
-    display: grid;
-    bottom: 16px;
-    max-width: 12.4em;
-    text-wrap: balance;
-    font-size: 14.5px;
-    left: 20px;
-    transform: none;
+    width: auto;
+    inset: calc(var(--big) + 32px) 20px auto;
+    text-align: center;
+    font-size: clamp(15px, 4.2vw, 18px);
+  }
+  .intro p {
+    max-width: 20em;
+    margin: auto;
+  }
+  .intro a {
+    display: none;
   }
   .go {
-    display: none;
+    right: 50%;
+    transform: translate(50%, 50%);
+    background: var(--ink);
   }
   .picker {
     gap: 18px;

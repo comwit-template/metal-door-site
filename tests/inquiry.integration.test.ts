@@ -114,7 +114,7 @@ it('동의가 없거나 고를 수 없는 답이면 받지 않는다', async () 
 it('문을 고르지 않은 문의도 받는다', async () => {
   await inquiry.create({ ...input, kind, door: null, note: '', wantedDate: null }, [])
   const [item] = (await adminInquiry.findAll({ status: null }, page)).items
-  expect(item).toMatchObject({ kind, door: null, note: '', dateLabel: '아직 안 정했어요' })
+  expect(item).toMatchObject({ kind, door: null, note: '', dateLabel: '일정 미정' })
 })
 
 it('없는 선택지와 일은 받지 않고, 관리자가 선택지를 고쳐도 지난 문의의 문은 그대로다', async () => {

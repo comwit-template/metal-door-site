@@ -26,6 +26,6 @@ export const Picked: Story = {
     await expect(
       (await canvas.findAllByRole('img', { name: new RegExp(`두 짝.*${color}.*${handle}`) }))[0],
     ).toBeInTheDocument()
-    await expect(canvas.getByRole('button', { name: '처음부터' })).toBeVisible()
+    await expect(canvas.getByRole('button', { name: '선택 초기화' })).toBeVisible()
   },
 }

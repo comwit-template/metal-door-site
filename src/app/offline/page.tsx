@@ -32,7 +32,7 @@ export default function OfflinePage() {
         height={48}
       />
       <h1 style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>
-        인터넷 연결이 끊겼어요
+        인터넷 연결을 확인해 주세요
       </h1>
       <p
         style={{
@@ -43,7 +43,7 @@ export default function OfflinePage() {
           maxWidth: 320,
         }}
       >
-        네트워크가 돌아오면 다시 시도해 주세요. 연결되면 앱이 바로 켜집니다.
+        연결을 복구한 뒤 다시 시도해 주세요.
       </p>
     </main>
   );

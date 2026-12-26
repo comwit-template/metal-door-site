@@ -49,7 +49,7 @@ export default function ServicesPage() {
                         size="none"
                         className={slitButton({ tone: 'paper' })}
                         onClick={() => {
-                          actions.put(door)
+                          actions.put(door, title)
                           router.push('/#door')
                         }}
                       >

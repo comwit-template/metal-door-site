@@ -8,16 +8,23 @@ export const pickActions = action<DoorActions>(({ state }) => {
   class PickActions {
     private model = state(door)
 
-    put(spec: DoorSpec) {
+    put(spec: DoorSpec, kind = this.model.kind) {
       this.model.spec = spec
-      keepDoor(spec)
+      this.model.kind = kind
+      keepDoor(spec, kind)
     }
     clear() {
       this.model.spec = null
+      this.model.kind = ''
       keepDoor(null)
     }
     restore() {
-      if (!this.model.spec) this.model.spec = keptDoor()
+      if (this.model.spec) return
+      const saved = keptDoor()
+      if (saved) {
+        this.model.spec = saved.spec
+        this.model.kind = saved.kind
+      }
     }
   }
   return new PickActions()

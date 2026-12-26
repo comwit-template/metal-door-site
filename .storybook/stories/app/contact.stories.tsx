@@ -18,9 +18,9 @@ export const Missing: Story = {
   name: '빈칸이 있을 때',
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(await canvas.findByRole('button', { name: '견적 문의 보내기' }))
-    await expect(await canvas.findByText('무엇이 필요한지 골라 주세요.')).toBeVisible()
-    await expect(canvas.getByText('지역을 적어 주세요.')).toBeVisible()
+    await userEvent.click(await canvas.findByRole('button', { name: /견적 문의 보내기|문의 내용 미리보기/ }))
+    await expect(await canvas.findByText('시공 품목을 선택해 주세요.')).toBeVisible()
+    await expect(canvas.getByText('시공 지역을 입력해 주세요.')).toBeVisible()
     await expect(inquiry.create).not.toHaveBeenCalled()
   },
 }
@@ -29,7 +29,7 @@ export const WithDoor: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(await canvas.findByRole('button', { name: sampleData.content.services[0].title }))
-    await userEvent.click(canvas.getByRole('button', { name: '문 골라서 담기' }))
+    await userEvent.click(canvas.getByRole('button', { name: '문 사양 선택하기' }))
     await expect((await canvas.findAllByRole('img', { name: /^문 그림/ }))[0]).toBeInTheDocument()
   },
 }

@@ -22,7 +22,7 @@ export const siteContentSchema = z.object({
     /** 다니는 지역. 첫 화면과 맨 아래에 나온다. */
     area: line(40),
     /** 전화를 받는 시간. 비우면 나오지 않는다. */
-    hours: z.string().trim().max(60, '60자까지 쓸 수 있어요.'),
+    hours: z.string().trim().max(60, '60자까지 입력할 수 있습니다.'),
   }),
   hero: z.object({
     /** 문 양옆에 서는 큰 글씨. 상호를 둘로 나누거나 짧은 두 낱말을 쓴다. */
@@ -42,7 +42,7 @@ export const siteContentSchema = z.object({
         title: line(12),
         body: line(200),
         /** 업체가 알려 준 가격 한 줄. 비우면 나오지 않는다. */
-        price: z.string().trim().max(40, '40자까지 쓸 수 있어요.'),
+        price: z.string().trim().max(40, '40자까지 입력할 수 있습니다.'),
         /** 세로로 긴 사진. */
         image: photoSchema,
         /** 이 일에 어울리는 문. 누르면 고르기에 담긴다. 문이 아닌 일은 비워 둔다. */
@@ -115,21 +115,21 @@ export function formatPhone(value: string) {
 }
 
 /** 2026-01-05 */
-const day = z.iso.date('날짜를 골라 주세요.')
+const day = z.iso.date('희망일이나 일정 미정을 선택해 주세요.')
 
 export const inquirySchema = z.object({
-  kind: z.string('무엇이 필요한지 골라 주세요.').min(1, '무엇이 필요한지 골라 주세요.').max(12),
+  kind: z.string('시공 품목을 선택해 주세요.').min(1, '시공 품목을 선택해 주세요.').max(12),
   /** 고른 문. 난간이나 수리처럼 문을 고르지 않는 문의는 null. */
   door: doorSpecSchema.nullable(),
-  note: z.string().trim().max(300, '300자까지 쓸 수 있어요.'),
-  area: z.string().trim().min(2, '지역을 적어 주세요.').max(60, '60자까지 쓸 수 있어요.'),
+  note: z.string().trim().max(300, '300자까지 입력할 수 있습니다.'),
+  area: z.string().trim().min(2, '시공 지역을 입력해 주세요.').max(60, '60자까지 입력할 수 있습니다.'),
   /** null 은 아직 정하지 않았다는 답이다. */
   wantedDate: day.nullable(),
   phone: z
     .string()
     .transform(formatPhone)
     .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.')),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  agreed: z.literal(true, '개인정보 수집·이용에 동의해 주세요.'),
 })
 export type InquiryInput = z.infer<typeof inquirySchema>
 

@@ -36,13 +36,13 @@ const look = (change: Partial<DoorSpec> = {}) => lookOf({ ...options.start, ...c
 it('고른 문을 사람이 읽는 말로 바꾼다', () => {
   expect(doorLine(look({ count: 4 }))).toBe('한 짝 · 청록 · 레버 · 작은 창 · 4개')
   expect(Object.fromEntries(doorRows(look({ hinge: 'right', swing: 'push', window: null })))).toEqual({
-    문짝: '한 짝',
+    '문짝 수': '한 짝',
     '여는 방향': '오른쪽 경첩 · 밀어서 열기',
-    색: '청록',
+    색상: '청록',
     손잡이: '레버',
     유리창: '없음',
-    크기: '1,000 × 2,100mm',
-    개수: '1개',
+    치수: '1,000 × 2,100mm',
+    수량: '1개',
   })
   // 두 짝 문은 경첩이 양쪽에 있어서 어느 쪽인지 말하지 않는다.
   expect(doorRows(look({ leaves: 2 }))[1][1]).toBe('당겨서 열기')
@@ -51,7 +51,7 @@ it('고른 문을 사람이 읽는 말로 바꾼다', () => {
 it('재지 않은 문은 어림 크기로 그리고, 크기를 지어내지 않는다', () => {
   const unknown = look({ leaves: 2, size: null })
   expect(unknown).toMatchObject({ width: 1800, height: 2100, measured: false })
-  expect(doorRows(unknown).find(([label]) => label === '크기')![1]).toBe('재러 와 주세요')
+  expect(doorRows(unknown).find(([label]) => label === '치수')![1]).toBe('치수 미입력')
 })
 
 it('지운 선택지를 가리키는 문은 그리지 않는다', () => {

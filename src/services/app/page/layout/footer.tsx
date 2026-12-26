@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ArrowUpIcon } from '@comwit/ui/icons'
-import { sampleSite } from '@/lib/site-mode'
 import { siteCopy } from '@/lib/site'
 import { Brand, SectionTitle, slitButton, useContent } from '@/services/app/_components'
 import styles from '@/services/app/_components/site.module.css'
@@ -51,9 +50,6 @@ export function Footer() {
           {company.hours ? <span>{company.hours}</span> : null}
           {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : null}
         </address>
-        {sampleSite ? (
-          <p>업체 정보와 작업 기록은 견본이고, 사진은 AI로 만들었어요.</p>
-        ) : null}
       </div>
     </footer>
   )

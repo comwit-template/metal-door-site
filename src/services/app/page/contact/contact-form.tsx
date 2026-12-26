@@ -30,8 +30,9 @@ const field = 'gap-3! [&_label]:text-[16px] [&_label]:font-semibold [&_p]:text-[
 
 export function ContactForm() {
   const { services } = useContent()
-  const { options, isPicked, spec, look, actions } = useDoor()
-  const [kind, setKind] = useState('')
+  const { options, isPicked, spec, look, kind: doorKind, actions } = useDoor()
+  const [selectedKind, setKind] = useState<string | null>(null)
+  const kind = selectedKind ?? (services.some(({ title }) => title === doorKind) ? doorKind : '')
   const [note, setNote] = useState('')
   const [area, setArea] = useState('')
   const [wantedDate, setWantedDate] = useState('')
@@ -49,6 +50,13 @@ export function ContactForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    // 치수 입력 중에는 마지막으로 유효했던 값이 spec에 남아 있다.
+    const invalidSize = event.currentTarget.querySelector<HTMLInputElement>('#field-door input[aria-invalid="true"]')
+    if (invalidSize) {
+      invalidSize.focus({ preventScroll: true })
+      invalidSize.scrollIntoView({ block: 'center' })
+      return
+    }
     const parsed = inquirySchema.safeParse({
       kind,
       door: isPicked ? spec : null,
@@ -77,12 +85,18 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={submit} className="grid max-w-[820px] gap-12">
+      {sampleSite ? (
+        <p className="border-l-2 border-ink pl-4 text-[16px]">
+          문의 내용과 사진은 업체에 전송되지 않습니다. 실제 연락처 대신 예시 번호를 입력해 주세요.
+        </p>
+      ) : null}
       <FieldGroup name="kind" label={form.kind.label} error={errors.kind}>
         <Choices
           options={services.map(({ title }) => title)}
           value={kind}
           onChange={(value) => {
             setKind(value)
+            if (isPicked) actions.put(spec, value)
             clear('kind')
           }}
         />
@@ -97,7 +111,10 @@ export function ContactForm() {
               variant="plain"
               size="none"
               className="min-h-11 text-[15px] font-medium underline underline-offset-4"
-              onClick={actions.clear}
+              onClick={() => {
+                setKind(kind)
+                actions.clear()
+              }}
             >
               {form.door.remove}
             </Button>
@@ -108,7 +125,7 @@ export function ContactForm() {
             size="none"
             className={slitButton({ tone: 'paper' })}
             onClick={() =>
-              actions.put(services.find(({ title }) => title === kind)?.door ?? options.start)
+              actions.put(services.find(({ title }) => title === kind)?.door ?? options.start, kind)
             }
           >
             {form.door.add}
@@ -160,7 +177,7 @@ export function ContactForm() {
       </FieldGroup>
 
       <div id="field-note">
-        <TextField label={form.note.label} error={errors.note} className={field}>
+        <TextField label={`${form.note.label} (선택)`} error={errors.note} className={field}>
           <Textarea
             className={cn(inputLook, 'h-28 py-3.5')}
             value={note}
@@ -174,7 +191,7 @@ export function ContactForm() {
         </TextField>
       </div>
 
-      <FieldGroup name="photos" label={form.photos.label} hint={form.photos.hint}>
+      <FieldGroup name="photos" label={`${form.photos.label} (선택)`} hint={form.photos.hint}>
         <PhotoPicker photos={photos} onChange={setPhotos} />
       </FieldGroup>
 
@@ -230,7 +247,7 @@ export function ContactForm() {
         ) : null}
         {sampleSite ? (
           <p className="mb-3 text-[15px] opacity-80">
-            견본 홈페이지예요. 문의는 이 브라우저에만 남고 실제로 접수되지 않아요.
+            입력한 내용은 이 브라우저에만 저장합니다. 사진은 업로드하지 않으며 문의는 접수되지 않습니다.
           </p>
         ) : null}
         <Button
@@ -240,7 +257,9 @@ export function ContactForm() {
           disabled={inquiry.isSending}
           className={cn(slitButton(), 'h-15 w-full text-[17px]')}
         >
-          {inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
+          {sampleSite
+            ? inquiry.isSending ? '확인 중…' : '문의 내용 미리보기'
+            : inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
         </Button>
       </div>
     </form>

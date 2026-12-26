@@ -74,7 +74,7 @@ export default function WorkDetail() {
                   size="none"
                   className={slitButton()}
                   onClick={() => {
-                    actions.put({ ...door, count: 1 })
+                    actions.put({ ...door, count: 1 }, item.kind)
                     router.push('/#door')
                   }}
                 >
@@ -105,7 +105,7 @@ export default function WorkDetail() {
 function WorkNotFound() {
   return (
     <div className="px-(--gutter) py-[12vw]">
-      <h1 className="type-title">없는 기록이에요.</h1>
+      <h1 className="type-title">시공 사례를 찾을 수 없습니다.</h1>
       <Link href="/works" className={`${slitButton()} mt-[1.6em]`}>
         {siteCopy.nav.works} 보기
       </Link>

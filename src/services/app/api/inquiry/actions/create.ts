@@ -27,13 +27,13 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     throw new ActionError('적은 내용을 다시 확인해 주세요.')
 
   const site = await siteRepository.find()
-  if (!site) throw new ActionError('지금은 문의를 받을 수 없어요. 전화로 문의해 주세요.')
+  if (!site) throw new ActionError('현재 온라인 문의를 받을 수 없습니다. 전화로 문의해 주세요.')
   // 고르는 사이에 관리자가 선택지를 바꾼 경우다. 다른 문으로 받으면 견적이 틀어진다.
   const door = parsed.data.door && lookOf(parsed.data.door, site.door)
   if (parsed.data.door && !door)
-    throw new ActionError('문 선택지가 바뀌었어요. 화면을 새로 고친 뒤 다시 골라 주세요.')
+    throw new ActionError('문 사양이 변경됐습니다. 화면을 새로 고친 뒤 다시 골라 주세요.')
   if (!site.services.some(({ title }) => title === parsed.data.kind))
-    throw new ActionError('일의 종류가 바뀌었어요. 화면을 새로 고친 뒤 다시 골라 주세요.')
+    throw new ActionError('시공 품목이 변경됐습니다. 화면을 새로 고친 뒤 다시 골라 주세요.')
 
   const since = new Date(Date.now() - HOUR)
   const [samePhone, all] = await Promise.all([
@@ -41,7 +41,7 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     inquiryRepository.countSince(since),
   ])
   if (samePhone >= PER_PHONE || all >= PER_SITE)
-    throw new ActionError('지금은 문의를 더 받을 수 없어요. 전화로 문의해 주세요.')
+    throw new ActionError('현재 추가 문의를 받을 수 없습니다. 전화로 문의해 주세요.')
 
   const id = await inquiryRepository.create(parsed.data, door)
   try {

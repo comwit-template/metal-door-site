@@ -10,7 +10,7 @@ import styles from './home.module.css'
 
 /** 문 골라 보기. 고른 문은 문의까지 따라간다. */
 export function Picker() {
-  const { options, spec, look, isPicked, actions } = useDoor()
+  const { options, spec, look, isPicked, kind, actions } = useDoor()
   return (
     <section id="door" className={styles.picker}>
       <div>
@@ -19,12 +19,21 @@ export function Picker() {
         <p>{options.note}</p>
       </div>
       <div>
+        {kind ? <p className="mb-4 text-lg font-medium">{kind}</p> : null}
         <DoorControls options={options} spec={spec} onChange={actions.put} />
         <div className={styles.ask}>
           <Link
             href="/contact"
             className={slitButton()}
-            onClick={() => actions.put(spec)}
+            onClick={(event) => {
+              const invalid = document.querySelector<HTMLInputElement>('#door input[aria-invalid="true"]')
+              if (invalid) {
+                event.preventDefault()
+                invalid.focus()
+                return
+              }
+              actions.put(spec)
+            }}
           >
             {siteCopy.door.ask}
             <ArrowRightIcon />

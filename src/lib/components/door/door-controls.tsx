@@ -216,7 +216,7 @@ function SizeFields({
     const { width: across, height: tall } = spec.size ?? fallback
     return { width: String(across), height: String(tall) }
   })
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<{ field: PropertyKey | undefined; message: string } | null>(null)
   const known = spec.size !== null
 
   function edit(key: 'width' | 'height', text: string) {
@@ -226,7 +226,8 @@ function SizeFields({
       ...spec,
       size: { width: Number(next.width), height: Number(next.height) },
     })
-    setError(parsed.success ? null : parsed.error.issues[0].message)
+    const issue = parsed.error?.issues[0]
+    setError(issue ? { field: issue.path[1], message: issue.message } : null)
     if (parsed.success) onChange(parsed.data.size)
   }
 
@@ -259,7 +260,7 @@ function SizeFields({
                     id={`${id}${key}`}
                     inputMode="numeric"
                     value={draft[key]}
-                    aria-invalid={error ? true : undefined}
+                    aria-invalid={error?.field === key || undefined}
                     onChange={(event) => edit(key, event.target.value)}
                   />
                   mm
@@ -277,7 +278,7 @@ function SizeFields({
             {unknown}
           </Button>
           <small role={error ? 'alert' : undefined} data-error={Boolean(error)}>
-            {error ?? (known ? measure : `${doorWords.unknownSize}. 그림은 흔한 크기예요.`)}
+            {error?.message ?? (known ? measure : '미리보기에는 기본 치수를 사용합니다.')}
           </small>
         </div>
       </div>

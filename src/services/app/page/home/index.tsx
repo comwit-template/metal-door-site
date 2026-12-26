@@ -10,8 +10,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Picker />
       <Services />
+      <Picker />
       <Works />
       <Papers />
     </>

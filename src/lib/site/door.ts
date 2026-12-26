@@ -15,8 +15,8 @@ const mm = (min: number, max: number) =>
   z
     .number('숫자로 적어 주세요.')
     .int('소수점 없이 적어 주세요.')
-    .min(min, `${min}mm부터 적을 수 있어요.`)
-    .max(max, `${max}mm까지 적을 수 있어요.`)
+    .min(min, `${min}mm 이상 입력해 주세요.`)
+    .max(max, `${max}mm 이하로 입력해 주세요.`)
 
 const option = {
   id: optionId,
@@ -73,7 +73,7 @@ export const doorSpecSchema = z
     context.addIssue({
       code: 'custom',
       path: ['size', 'width'],
-      message: `가로는 ${min}mm부터 ${max}mm까지 적을 수 있어요.`,
+      message: `가로는 ${min}~${max}mm로 입력해 주세요.`,
     })
   })
 export type DoorSpec = z.infer<typeof doorSpecSchema>
@@ -184,24 +184,24 @@ export const doorWords = {
   hinge: { left: '왼쪽 경첩', right: '오른쪽 경첩' },
   swing: { push: '밀어서 열기', pull: '당겨서 열기' },
   noWindow: '없음',
-  unknownSize: '재러 와 주세요',
+  unknownSize: '치수 미입력',
 } as const
 
 /** 문의와 관리자에서 읽는 이름과 값. */
 export function doorRows(look: DoorLook): [string, string][] {
   return [
-    ['문짝', doorWords.leaves[look.leaves]],
+    ['문짝 수', doorWords.leaves[look.leaves]],
     [
       '여는 방향',
       [look.leaves === 1 ? doorWords.hinge[look.hinge] : '', doorWords.swing[look.swing]]
         .filter(Boolean)
         .join(' · '),
     ],
-    ['색', look.color.name],
+    ['색상', look.color.name],
     ['손잡이', look.handle.name],
     ['유리창', look.window?.name ?? doorWords.noWindow],
-    ['크기', look.measured ? sizeLabel(look) : doorWords.unknownSize],
-    ['개수', `${look.count}개`],
+    ['치수', look.measured ? sizeLabel(look) : doorWords.unknownSize],
+    ['수량', `${look.count}개`],
   ]
 }
 /** 한 짝 · 청록 · 레버 · 작은 창 */
